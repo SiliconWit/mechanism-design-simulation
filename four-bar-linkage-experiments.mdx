@@ -100,7 +100,7 @@ The experiments answer three questions that a designer must settle before cuttin
 For each experiment: predict, set the simulator, click "Run Full Experiment", then read values from the charts (hover over a curve) and from the summary panels under them, and type them into a CSV file. The download section of the simulator also offers the complete data set as one CSV. Every script below also runs with no CSV: it then prints the calculated values only.
 
 :::tip[Instrument it]
-The real question on a four-bar is whether it traces the motion you actually designed: backlash, frame flex, and joint clearance all pull the output off the ideal path. Put an encoder on the input crank and another on the output link to measure the true input-to-output relationship, so you can verify the timing, tune it, and later watch lost motion grow as the joints wear. An [ESP32 or STM32](/education/sensor-actuator-interfacing-stm32/) reads them, and on a small board it can [stream](/education/iot-systems/) the comparison to a broker you run and trend it over time.
+The real question on a four-bar is whether it traces the motion you designed: backlash, frame flex and joint clearance all pull the output off the ideal path. Put an AS5600 magnetic encoder on the input crank pivot and another on the output link pivot, and plot the measured output angle against the input next to your simulation. The gap between the two curves is your lost motion, and logged over months it shows the joints wearing. Any logger can keep that trend; [siliconwit.io](https://siliconwit.io), our monitoring service, keeps it as a record with an alert when the gap grows past your limit.
 :::
 
 ## Experiment 1: The Grashof Condition

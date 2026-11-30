@@ -98,7 +98,7 @@ Create a working directory for your experiment files:
 ---
 
 :::tip[Instrument it]
-A scissor lift fails dangerously, by overload and by side instability, and both are measurable. Put a load cell under the platform or a pressure transducer on the hydraulic cylinder to know the actual load against its rated limit, and an inclinometer or an MPU6050 on the platform to catch tilt before it tips. An [ESP32 or STM32](/education/sensor-actuator-interfacing-stm32/) reads them, and on a small board it can [stream](/education/iot-systems/) the load, and the controller on the lift cuts it the moment it crosses a safe limit.
+A scissor lift fails dangerously, by overload and by side instability, and both are measurable. Put a load cell under the platform, or a pressure transducer on the hydraulic cylinder, to compare the real load with the rated limit, and an MPU6050 or a SCA100T inclinometer on the platform to catch tilt. The lift's own controller must cut the motion the moment either crosses a safe limit, with no network in the loop. For the record of loads and near misses over time, any logger works, and [siliconwit.io](https://siliconwit.io), our monitoring service, keeps that record for an inspection.
 :::
 
 ## Experiment 1: Baseline Height and Force Profile
