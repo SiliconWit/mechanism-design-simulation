@@ -175,6 +175,23 @@ print("so resting a few degrees PAST TDC against a stop makes the clamp self-loc
 
 If you wanted the clamp to hold more securely with no extra hand effort, would you set the lock margin to 3 degrees or 9 degrees, and what do you give up by choosing the larger margin?
 
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Force at each margin.** With 120 N at the handle, the medium-duty clamp gives about 278 N at the pad with a 3-degree margin and about 100 N with a 9-degree margin. These values come from the four-bar model of Experiment 6, which matches the simulator. The 9-degree margin keeps only about 36 percent of the force. ✅
+
+2. **Security of the lock.** Past TDC the workpiece pushes the handle into its stop. The further the handle rests past centre, the further a shake must push it back before it crosses centre and the clamp opens. So 9 degrees holds against vibration much better than 3 degrees. ✅
+
+3. **Stress.** At 3 degrees the main link carries about 208 MPa against an allowable of 175 MPa, so that setting is Over-stressed. At 9 degrees the link carries about 64 MPa. ✅
+
+4. **Answer.** If "more securely" means that the clamp must not open by itself, choose 9 degrees. You give up most of the clamping force (about 100 N instead of 278 N, less than the hand gives), and the handle needs a firmer pull to open. When the part also needs a firm grip, a margin near 5 degrees (182 N, 122 MPa in the link) gives a fair share of both. ✅
+
+</Steps>
+
+</details>
+
 ---
 
 ## Experiment 2: Force Amplification with Friction
@@ -273,6 +290,23 @@ for mu in [0.05, 0.12, 0.20]:
 
 A supplier offers low-friction bushings that drop the pin friction coefficient from 0.15 to 0.08. For the medium-duty clamp at a 5-degree lock margin, roughly how much more clamping force would you gain, and is it worth a higher per-unit cost for a hand-operated clamp?
 
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Simulator model.** For the medium-duty clamp at a 5-degree lock margin and 120 N at the handle, the force at the pad is about 172 N with a friction coefficient of 0.15 and about 196 N with 0.08. ✅
+
+2. **Gain.** $196 - 172 = 24$ N, about 14 percent more. The two-link model of the script promises much more, 189 N to 270 N, because it has no friction cap from the real linkage. ✅
+
+3. **Compare with a free change.** Moving the lock margin from 5 to 4 degrees raises the force from 182 N to 221 N, about 21 percent, at no cost per unit (the link stress rises from 122 to 154 MPa, still below 175 MPa). ✅
+
+4. **Answer.** About 24 N, or 14 percent. For a hand clamp that is rarely worth a higher cost per unit, because a smaller lock margin or a longer handle gives more for nothing. Low-friction bushings earn their cost in a different way: dry steel pins wear and their friction rises over the years, so a bushing keeps the force steady through the life of the clamp. That matters on a fixture that makes many parts a day. ✅
+
+</Steps>
+
+</details>
+
 ---
 
 ## Experiment 3: Transmission Angle and Geometry Quality
@@ -364,6 +398,23 @@ print("because it only has to hold there, where a turning four-bar has to keep m
 ### Design Question
 
 The medium-duty clamp locks at a transmission angle near 16 degrees. Which link length would you change to raise that angle toward 30 degrees, and what happens to the TDC position and the handle travel when you do?
+
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **What sets the angle.** The transmission angle at lock is the angle between the main link and the clamp arm. It is small because the main link (80 mm) and the arm (55 mm) come close to one line at lock. A longer arm, a shorter main link or a wider base spacing opens that angle. ✅
+
+2. **Try the arm.** In the four-bar model of Experiment 6, with the lock margin kept at 5 degrees, an arm 30 percent longer (55 to 71.5 mm) raises the transmission angle at lock from 16.2 to 29.2 degrees. A main link shortened to 72 mm gives 27.4 degrees, and a base spacing of 77 mm gives 27.1 degrees. ✅
+
+3. **Effect on TDC.** With the longer arm the TDC handle angle moves from 14.4 to 32.4 degrees. The handle now reaches centre, and its stop, about 18 degrees earlier in its swing. With the same open position, the handle swings 18 degrees less. Check in the simulator that the pad still opens far enough to load a part. ✅
+
+4. **Answer.** Lengthen the clamp arm by about 30 percent. The transmission angle at lock rises to about 29 degrees, the TDC position moves up by about 18 degrees, and the handle travel to lock gets shorter by the same amount. As a bonus the force at the pad rises from 182 N to about 266 N, because less of the link force is lost on the pin. ✅
+
+</Steps>
+
+</details>
 
 ---
 
@@ -460,6 +511,23 @@ print(f"Smallest safe square link side ~ {s_min:.1f} mm")
 
 You can make the clamp safe either by increasing the pin diameter or by upgrading to a 500 MPa alloy steel. Which change gives more margin for the same added cost, and why might a designer still prefer the larger pin?
 
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **The case to fix.** At a 3-degree lock margin with 120 N at the handle, the medium-duty clamp is Over-stressed: the main link carries about 5500 N, the 8 mm pin has a shear stress of 109 MPa (allowable 87.5 MPa) and the link has 208 MPa (allowable 175 MPa). ✅
+
+2. **Stronger steel.** With $S_y = 500$ MPa and $N = 2$ the allowables become 250 MPa and 125 MPa. Both parts pass, and every part made of the new steel gains the same factor $500/350 = 1.43$. ✅
+
+3. **Larger pin.** The pin needs $d \geq 8\sqrt{109.5/87.5} = 8.95$ mm, so 9 mm gives 86.5 MPa. In the link model of Experiment 4 the bending part of the link stress grows with the pin diameter, so the link stress rises to about 229 MPa. The pin passes, and the clamp still fails. ✅
+
+4. **Answer.** The stronger steel gives more margin, because it raises the allowable stress of the pin and the link at once. A larger pin fixes only the pin. A designer may still prefer the larger pin, together with a thicker link, because the wear of a pin depends on the pressure in its hole, not on the strength of the steel. A larger pin presses less on the hole and wears slower. Ordinary steel is also cheaper to buy and to machine than an alloy steel that needs heat treatment. ✅
+
+</Steps>
+
+</details>
+
 ---
 
 ## Experiment 5: Lock-Margin Trade-Offs
@@ -549,6 +617,23 @@ for m in [2, 5, 10, 15]:
 ### Design Question
 
 A clamp on a vibrating machine keeps creeping open at a 3-degree margin. You can increase the margin or add a detent. What margin would you try first, and what does the clamping-force curve tell you about the force you sacrifice to get there?
+
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Read the curve near 3 degrees.** In the simulator model of the medium-duty clamp (120 N at the handle) the force at lock is about 278 N at 3 degrees, 221 N at 4, 182 N at 5 and 153 N at 6. The curve is steepest close to TDC, so the first degrees of extra margin cost the most force. ✅
+
+2. **Stress at 3 degrees.** The main link carries about 208 MPa against an allowable of 175 MPa. The 3-degree setting is Over-stressed as well as unsafe against vibration. ✅
+
+3. **First try.** Set 5 degrees. The clamp keeps $182/278 = 65$ percent of its force, the link stress falls to about 122 MPa, and the handle sits deeper past centre. ✅
+
+4. **Answer.** Try 5 degrees first. The curve says that you give up about a third of the force, 96 N, to get there, and that each further degree costs less force than the one before. If 182 N is not enough for the part, keep a 4-degree margin (221 N, 154 MPa) and add a detent, which holds the handle without taking any force from the pad. ✅
+
+</Steps>
+
+</details>
 
 ---
 
@@ -726,7 +811,208 @@ F_pad = 333 N, link stress = 153 MPa (allowable 175 MPa), pin shear = 55 MPa (al
 
 Your target rises from 300 N to 600 N but the hand effort must stay at 100 N. Reducing the lock margin raises MA but also raises the link and pin stress, and it runs into the friction ceiling; increasing the handle lever ratio (a longer handle or a shorter pad arm) also raises MA. Which change would you try first, and what physical limit eventually stops each one?
 
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **What is needed.** $600/100 = 6$, so the clamp needs an engineering MA of 6 at lock. The heavy-duty preset gives 3.33 at a 3-degree margin. ✅
+
+2. **Smaller lock margin.** The heavy-duty clamp reaches 5.7 at a 1-degree margin and 6.9 at 0.5 degrees, so 600 N needs a margin below 1 degree. There the main link carries about 460 to 930 MPa against an allowable of 175 MPa, and the handle sits so close to centre that a shake opens it. The limits are the strength of the links and pins and the security of the lock. ✅
+
+3. **Longer handle.** At a 3-degree margin a handle extension of 250 mm instead of 165 mm gives about 367 N, and 500 mm gives 415 N. The force never passes about 490 N, because friction in the pins sets a ceiling on the MA (about 4.9 here) that a longer lever cannot pass. The link stress also rises with the lever, to about 396 MPa at 500 mm. The limits are the friction ceiling, the space for a long handle and the large swing of the hand. ✅
+
+4. **Answer.** Try the longer handle first, because it keeps the lock margin and so keeps the clamp secure. Neither change reaches 600 N on its own. Friction stops the lever, and stress and lock security stop the smaller margin. A force of 600 N from 100 N at the hand needs a larger clamp with thicker links and pins, or a pneumatic clamp. ✅
+
+</Steps>
+
+</details>
+
 ---
+
+## Engineering problems
+
+<InArticleAd />
+
+
+### Problem 1: Force from a riveting toggle press
+
+A packaging line sets rivets in tray corners with a hand toggle press. A technician puts a dial gauge on the handle end and on the ram. Close to lock, the handle end moves 12 mm while the ram moves 0.40 mm.
+
+**Given:**
+- Handle end travel 12 mm, ram travel 0.40 mm, over the same small part of the stroke
+- Hand force on the handle 90 N, along the direction of its movement
+- Mechanism efficiency $\eta = 0.76$, as the medium-duty preset
+
+**Find:** the force at the ram over that part of the stroke.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Work in equals work out.** For a perfect mechanism the work of the hand equals the work at the ram:
+
+   $$F_\text{in}\,s_\text{in} = F_\text{out}\,s_\text{out}$$ ✅
+
+2. **Ideal force.**
+
+   $$F_\text{ideal} = \frac{90 \times 12}{0.40} = 2700 \text{ N}$$ ✅
+
+3. **With losses.** Friction takes part of the work, so multiply by the efficiency:
+
+   $$F_\text{out} = \eta\,F_\text{ideal} = 0.76 \times 2700 = 2052 \text{ N}$$ ✅
+
+4. **Answer and check.** <span data-check="2052" data-unit="N" data-label="Force at the ram" /> The ram presses with about 2052 N, an MA of $2052/90 = 22.8$. Check: the ratio of the two movements is 30, and the MA is below it, as it must be with friction. Near lock the ram moves very little for each millimetre of the handle, which is where the toggle gives its large force. ✅
+
+</Steps>
+
+</details>
+
+### Problem 2: A pneumatic knee press with friction
+
+A small press closes a heat-sealing jaw on a pouch machine. An air cylinder pushes the knee of two equal links sideways. At the end of its stroke each link is 4 degrees from the straight line.
+
+```text
+              F_in  (air cylinder)
+                │
+                ▼
+                o  knee
+               ╱ ╲
+              ╱   ╲
+       link  ╱     ╲  link
+            ╱       ╲
+           ╱ α     α ╲
+  pivot O o ─ ─ ─ ─ ─ o ram ──► F_out
+                    (slides in a guide)
+```
+
+**Given:**
+- Two equal links, toggle angle $\alpha = 4^\circ$ at the end of the stroke
+- Cylinder force on the knee $F_\text{in} = 400$ N, at right angles to the line $O$ to ram
+- Pin friction coefficient $f = 0.10$, efficiency $\eta = 0.85$
+- Ideal $\text{MA} = \dfrac{1}{2\tan\alpha}$; with friction $\text{MA} = \dfrac{\eta}{2\tan(\alpha + \phi)}$, $\phi = \arctan f$
+
+**Find:** the ideal force on the ram, and the force when friction and efficiency are included.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Ideal MA and force.**
+
+   $$\text{MA}_\text{ideal} = \frac{1}{2\tan 4^\circ} = \frac{1}{2 \times 0.06993} = 7.150, \qquad F = 7.150 \times 400 = 2860 \text{ N}$$ ✅
+
+2. **Friction angle.**
+
+   $$\phi = \arctan 0.10 = 5.71^\circ$$ ✅
+
+3. **MA with friction.** Friction acts like an extra angle added to $\alpha$:
+
+   $$\text{MA} = \frac{0.85}{2\tan(4^\circ + 5.71^\circ)} = \frac{0.85}{2 \times 0.1711} = 2.484$$ ✅
+
+4. **Answer and check.** <span data-check="2860" data-unit="N" data-label="Ideal force on the ram" /> <span data-check="993" data-unit="N" data-label="Force with friction" /> The ideal toggle gives 2860 N and the real one about 993 N, about a third. Check: the friction angle of 5.7 degrees is larger than the toggle angle of 4 degrees, so friction, not the geometry, now limits the force. Bringing the links closer to the line would gain little. Lubricated pins would gain more. ✅
+
+</Steps>
+
+</details>
+
+### Problem 3: How close to centre must a mould clamp close
+
+A mould on a small injection machine is held shut by a toggle driven by an air cylinder. The mould needs 1200 N. The cylinder gives 300 N. The pins run in lubricated bronze bushings.
+
+```text
+              F_in  (air cylinder)
+                │
+                ▼
+                o  knee
+               ╱ ╲
+              ╱   ╲
+       link  ╱     ╲  link
+            ╱       ╲
+           ╱ α     α ╲
+  pivot O o ─ ─ ─ ─ ─ o ram ──► mould
+```
+
+**Given:**
+- Required force at the mould 1200 N, cylinder force 300 N
+- Pin friction coefficient $f = 0.05$, efficiency $\eta = 0.85$
+- Friction model $\text{MA} = \dfrac{\eta}{2\tan(\alpha + \phi)}$, $\phi = \arctan f$
+- After some years the bushings run dry and $f$ rises to 0.12
+
+**Find:** the largest toggle angle $\alpha$ that still gives 1200 N, and the force at that angle once the friction has risen to 0.12.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Required MA.**
+
+   $$\text{MA} = \frac{1200}{300} = 4.0$$ ✅
+
+2. **Solve for the total angle.**
+
+   $$\tan(\alpha + \phi) = \frac{\eta}{2\,\text{MA}} = \frac{0.85}{8} = 0.1063, \qquad \alpha + \phi = 6.065^\circ$$ ✅
+
+3. **Take away the friction angle.**
+
+   $$\phi = \arctan 0.05 = 2.862^\circ, \qquad \alpha = 6.065^\circ - 2.862^\circ = 3.20^\circ$$ ✅
+
+4. **Force after wear.** Now $\phi = \arctan 0.12 = 6.84^\circ$:
+
+   $$\text{MA} = \frac{0.85}{2\tan(3.20^\circ + 6.84^\circ)} = \frac{0.85}{2 \times 0.1771} = 2.40, \qquad F = 2.40 \times 300 = 720 \text{ N}$$ ✅
+
+5. **Answer and check.** <span data-check="3.20" data-unit="deg" data-label="Largest toggle angle" data-tol="0.05" /> <span data-check="720" data-unit="N" data-label="Force with worn pins" /> The links must close to within 3.20 degrees of the straight line. When the pins run dry the force falls to about 720 N, 40 percent short, and the mould can flash. Check: with $f = 0.05$ even $\alpha = 0$ allows at most $0.85/(2\tan 2.86^\circ) = 8.5$, so a target of 4 is possible. With $f = 0.12$ the same toggle can never reach 4 even at $\alpha = 0$ ($0.85/(2\tan 6.84^\circ) = 3.54$). Keep the bushings lubricated, or size the cylinder for the worn state. ✅
+
+</Steps>
+
+</details>
+
+### Problem 4: Pin and link for a welding fixture clamp
+
+A robot welding cell holds a bracket with a toggle clamp. At lock the main link carries 4800 N. The link is a flat bar with a pin at each end, and the pin is in single shear.
+
+```text
+         pin d                pin d
+           │                    │
+4800 N ◄── o════════════════════o ──► 4800 N
+
+        main link, section t x w
+        (t = 8 mm thick, w = 25 mm wide)
+```
+
+**Given:**
+- Link force $F = 4800$ N at lock
+- Steel with $S_y = 350$ MPa, safety factor $N = 2$, so $\sigma_\text{allow} = 175$ MPa and $\tau_\text{allow} = 0.5 S_y/N = 87.5$ MPa
+- Pin sizes on the shelf: 8, 10 and 12 mm
+- Link $t = 8$ mm, $w = 25$ mm; link stress from Experiment 4: $\sigma = \dfrac{F}{tw} + \dfrac{3F d}{w t^2}$, with $d$ the pin diameter
+
+**Find:** the smallest pin diameter by calculation, the shear stress in the shelf pin you choose, and the stress in the link with that pin.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Smallest pin.** Shear stress is force over area, so
+
+   $$d \geq \sqrt{\frac{4F}{\pi\,\tau_\text{allow}}} = \sqrt{\frac{4 \times 4800}{\pi \times 87.5}} = 8.36 \text{ mm}$$ ✅
+
+2. **Choose a shelf pin.** 8 mm is too small, so take 10 mm:
+
+   $$\tau = \frac{4800}{\pi \times 10^2/4} = \frac{4800}{78.54} = 61.1 \text{ MPa}$$ ✅
+
+3. **Link stress.** The axial part is $4800/(8 \times 25) = 24.0$ MPa. The bending part is $3 \times 4800 \times 10/(25 \times 8^2) = 90.0$ MPa:
+
+   $$\sigma = 24.0 + 90.0 = 114.0 \text{ MPa}$$ ✅
+
+4. **Answer and check.** <span data-check="8.36" data-unit="mm" data-label="Smallest pin diameter" /> <span data-check="61.1" data-unit="MPa" data-label="Shear stress in the chosen pin" /> <span data-check="114" data-unit="MPa" data-label="Link stress" /> The pin must be at least 8.36 mm, so the 10 mm pin is used, at 61.1 MPa. The link carries 114 MPa, below 175 MPa, a safety factor of $350/114 = 3.07$ on yield. Check: the bending part is almost four times the axial part, so a thicker bar helps most. A 10 mm bar would bring the bending part down to $90 \times (8/10)^2 = 57.6$ MPa. You can try the same pin and link sizes in the sizing panel of the simulator. ✅
+
+</Steps>
+
+</details>
 
 <MechanismDesignSimulationComments />
 

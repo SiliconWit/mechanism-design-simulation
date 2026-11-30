@@ -204,6 +204,21 @@ print("constant acceleration and simple harmonic step in a (an infinite jerk spi
 
 A colleague says their cam "moves smoothly, I checked the displacement curve and it has no kinks." Why is that not enough to trust the cam at 1500 rpm, and which two curves would you ask to see instead?
 
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **What the displacement hides.** All four rise profiles of this experiment have displacement curves that look almost the same. A step in the acceleration, which is a hammer blow on the follower, does not show as a kink in the displacement. ✅
+
+2. **What it means at speed.** Take the follower of Experiment 5 (0.3 kg, 20 mm lift over $100^\circ$) with a simple harmonic rise. At 1500 rpm its acceleration jumps from zero to about 799 m/s² where the rise meets the dwell. The force on the follower jumps by $0.3 \times 799 = 240$ N in an instant, 25 times a second. ✅
+
+3. **Answer.** A smooth displacement curve says nothing about steps in the acceleration, and the force follows the acceleration. Ask for the acceleration curve, which must have no step anywhere in the turn, and the jerk curve, which must stay finite. At 1500 rpm a hidden step becomes noise, wear and a broken follower. ✅
+
+</Steps>
+
+</details>
+
 ---
 
 ## Experiment 2: The Motion-Profile Shoot-Out
@@ -335,6 +350,21 @@ print(f"Lowest peak jerk:         {best_j}")
 ### Design Question
 
 For a high-speed cam where the spring must hold the follower against the inertia force, would you favour the profile with the lowest $C_a$ or the lowest $C_j$, and why? When would the answer flip?
+
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **What the spring must do.** Near the top of the rise the follower slows down, and only the spring holds it on the cam. The force it needs grows with the peak acceleration, $C_a h\omega^2/\beta^2$. ✅
+
+2. **Compare.** The modified trapezoid has $C_a = 4.89$ against 6.28 for cycloidal: 22 percent less inertia force at the same speed. With the same spring it can run $\sqrt{6.28/4.89} = 1.13$ times as fast before the follower jumps. ✅
+
+3. **Answer.** Favour the lowest $C_a$, the modified trapezoid, because the spring must overcome the peak inertia force, and that force follows $C_a$. The answer flips when vibration matters more than contact: a long or flexible follower train that rings at its own frequency, a tool that must stop dead at the dwell, or a cam with a groove that drives the follower both ways and needs no spring. Then the lowest jerk, cycloidal, is the better choice. ✅
+
+</Steps>
+
+</details>
 
 ---
 
@@ -471,6 +501,23 @@ print("Positive offset subtracts from the rise velocity term, easing the rise (i
 
 You are tempted to fix a high pressure angle by simply enlarging the base circle. Name two costs of an oversized cam, and explain when follower offset is the better fix and when it is not.
 
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Cost one: size and mass.** A larger cam takes more space in the machine, uses more material, and has more inertia for the drive to start and stop. ✅
+
+2. **Cost two: diminishing return and faster contact.** The pressure angle falls only about as one over the radius: for the automation cam it is 27.4 degrees at a 40 mm base radius and still 21.3 degrees at 60 mm. Meanwhile the contact point moves faster around a larger cam, so the roller spins faster and wears sooner. ✅
+
+3. **Offset instead.** A positive offset subtracts from the velocity term on the rise. At a 22 mm base radius, an offset of 10 mm lowers the angle near mid-rise from 35.6 to 27.0 degrees with no larger cam. It raises the angle on the fall by a similar amount. ✅
+
+4. **Answer.** Two costs: a larger, heavier and more costly cam, and a faster rubbing contact for a small gain in angle. Offset is the better fix when the rise carries the load and the fall is only the return under the spring, and the cam always turns the same way. It is not the right fix when both the rise and the fall carry load, or when the cam runs in both directions, because offset moves the problem to the other side. ✅
+
+</Steps>
+
+</details>
+
 ---
 
 ## Experiment 4: Radius of Curvature and Undercutting
@@ -596,6 +643,25 @@ print("at or above about 2.5 so the cam is comfortably manufacturable, not just 
 ### Design Question
 
 You discover your cam undercuts. List three independent changes that each remove the undercut, and explain which one you would try first if the cam speed and lift are both fixed by the application.
+
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **The case.** The third row of the table: base radius 16 mm, roller 16 mm, 35 mm lift in $50^\circ$. The smallest pitch-curve radius is 15.0 mm, below the 16 mm roller: ratio 0.94, undercut. ✅
+
+2. **A larger base circle.** With a 20 mm base radius the ratio is 1.02, and with 30 mm it is 1.25. The undercut goes, but slowly. ✅
+
+3. **A smaller roller.** A 12 mm roller gives 1.14, and an 8 mm roller gives 1.54. ✅
+
+4. **A longer rise angle.** Spreading the same lift over $60^\circ$ gives 1.17, and over $80^\circ$ gives 1.60. ✅
+
+5. **Answer.** A larger base circle, a smaller roller, or a longer rise angle each removes the undercut. With the speed and the lift fixed, try a longer rise angle first, if the timing diagram has dwell to spare. It is the strongest single change, and it also cuts the peak acceleration (by $\beta^2$) and the pressure angle. If the timing is fixed, enlarge the base circle. Shrink the roller last, because a smaller roller raises the contact stress and wears faster. To reach the golden rule ratio of 2.5 you will need two of the changes together. ✅
+
+</Steps>
+
+</details>
 
 ---
 
@@ -724,6 +790,27 @@ print("More preload (or rate) raises the jump speed; a higher-acceleration profi
 ### Design Question
 
 Your cam must run 30 percent faster than its current jump speed. You can stiffen the spring, increase the preload, lighten the follower, or change the motion profile. Rank these by how directly each one raises the jump speed, and note any side effect each has on the rest of the design.
+
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **The target.** With the follower of the script (0.3 kg, 25 000 N/m, 150 N preload) the jump speed is about 2100 rpm. Thirty percent more is about 2730 rpm. ✅
+
+2. **Lighten the follower.** Every inertia force falls with the mass, so the jump speed grows as $1/\sqrt{m}$. A follower of 0.178 kg, 41 percent lighter, reaches 2730 rpm. Side effect: a lighter part may be less stiff or less strong. ✅
+
+3. **Stiffen the spring.** The force is smallest near the top of the rise, where the spring is already compressed by most of the lift. There the rate counts for more than the preload: a rate of 48 100 N/m, 1.93 times the old one, reaches the target. Side effect: a larger contact force near the top, more wear, more drive torque and a bigger spring. ✅
+
+4. **Raise the preload.** It needs 560 N, 3.7 times the old 150 N. Side effect: the larger force acts over the whole turn, even on the dwells, so wear and drive torque rise the most. ✅
+
+5. **Change the profile.** Going from cycloidal to the modified trapezoid lowers $C_a$ from 6.28 to 4.89, which raises the jump speed by only 13 percent. Side effect: more jerk. ✅
+
+6. **Answer.** Most direct first: lighten the follower, stiffen the spring, raise the preload, change the profile. The profile alone cannot give 30 percent. In practice combine a lighter follower with a stiffer spring, and check the contact stress at the top of the rise. ✅
+
+</Steps>
+
+</details>
 
 ---
 
@@ -866,7 +953,205 @@ print("\nPick the smallest base radius that meets every constraint with margin."
 
 Your verified design has a comfortable pressure-angle margin but only a thin margin against follower jump. Which one parameter would you change to buy jump margin without disturbing the pressure angle or the lift, and what does it cost you elsewhere?
 
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **What may change.** The pressure angle and the lift depend only on the cam shape, the base circle and the follower geometry. The spring does not touch them. ✅
+
+2. **Raise the preload.** In the design script the modified trapezoid on a 30 mm base circle jumps at about 1390 rpm with 120 N preload. With 200 N it jumps at about 1530 rpm, and with 250 N at about 1610 rpm. ✅
+
+3. **Answer.** Change the spring preload. Raising it from 120 N to 200 N buys about 10 percent more jump speed with no change to the pressure angle or the lift. The cost is a contact force 80 N larger over the whole turn: more contact stress, more wear on the cam and the roller, more friction and more drive torque. If the follower can be made lighter, that buys jump margin without these costs. ✅
+
+</Steps>
+
+</details>
+
 ---
+
+## Engineering problems
+
+<InArticleAd />
+
+
+### Problem 1: Peak speed of an index cam
+
+A cam lifts a light gripper in a packaging machine. The rise is cycloidal, and the designer needs the peak velocity, the peak acceleration and the inertia force of the gripper on the rise.
+
+```text
+ lift s
+   |             _______________
+ h |            /   top dwell   \
+   |      rise /                 \ fall
+   |          /                   \
+ 0 |_________/                     \_________
+   +-----------------------------------------
+   0        45        135       225       315  360
+              cam angle, degrees
+```
+
+**Given:**
+- Lift $h = 20$ mm over a rise of $\beta = 90^\circ$, cycloidal ($C_v = 2.00$, $C_a = 6.28$)
+- Cam speed 300 rpm
+- Mass of the follower and the gripper $m = 0.5$ kg
+- $v_\text{peak} = C_v h\omega/\beta$, $a_\text{peak} = C_a h\omega^2/\beta^2$
+
+**Find:** the peak velocity, the peak acceleration, and the peak inertia force of the gripper.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Cam speed and rise angle.**
+
+   $$\omega = \frac{2\pi \times 300}{60} = 31.42 \text{ rad/s}, \qquad \beta = \frac{\pi}{2} = 1.571 \text{ rad}$$ ✅
+
+2. **Peak velocity.**
+
+   $$v_\text{peak} = \frac{2.00 \times 20 \times 31.42}{1.571} = 800 \text{ mm/s}$$ ✅
+
+3. **Peak acceleration.**
+
+   $$a_\text{peak} = \frac{6.28 \times 20 \times 31.42^2}{1.571^2} = 50\,265 \text{ mm/s}^2 = 50.27 \text{ m/s}^2$$ ✅
+
+4. **Inertia force.**
+
+   $$F = m\,a_\text{peak} = 0.5 \times 50.27 = 25.13 \text{ N}$$ ✅
+
+5. **Answer and check.** <span data-check="800" data-unit="mm/s" data-label="Peak velocity" /> <span data-check="50.27" data-unit="m/s²" data-label="Peak acceleration" /> <span data-check="25.13" data-unit="N" data-label="Peak inertia force" /> The gripper peaks at 800 mm/s and 50.27 m/s², and the inertia force reaches 25.13 N. Check: the mean speed on the rise is the lift over the rise time, $20/(0.25 \times 0.2\text{ s}) = 400$ mm/s, and a cycloidal rise peaks at twice its mean speed. Enter the same lift, angle and speed in the simulator and read the peaks from the summary. ✅
+
+</Steps>
+
+</details>
+
+### Problem 2: Smallest cam for a 30 degree pressure angle
+
+The automation index cam of Experiment 3 pushes a roller follower against a load. The designer estimates the pressure angle at mid-rise, where it is close to its largest, to size the base circle.
+
+```text
+        line of travel
+              ▲    ╱ push of the cam
+              │   ╱  (along the normal
+              │  ╱    to the cam surface)
+              │α╱
+              │╱
+              o  roller centre, roller radius rr
+              │
+              │  Rp + s
+              │
+              O  cam shaft
+```
+
+**Given:**
+- Lift $h = 25$ mm over $\beta = 90^\circ$, cycloidal rise
+- Roller radius $r_r = 10$ mm, no offset
+- At mid-rise $s = h/2$ and $ds/d\theta = 2h/\beta$ (mm per radian)
+- $\tan\alpha = \dfrac{ds/d\theta}{R_p + s}$, with $R_p = r_b + r_r$
+
+**Find:** the pressure angle at mid-rise with a 30 mm base radius, and the base radius that brings it down to $30^\circ$.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Slope at mid-rise.**
+
+   $$\frac{ds}{d\theta} = \frac{2 \times 25}{1.571} = 31.83 \text{ mm/rad}, \qquad s = 12.5 \text{ mm}$$ ✅
+
+2. **Angle with $r_b = 30$ mm.** $R_p = 40$ mm:
+
+   $$\tan\alpha = \frac{31.83}{40 + 12.5} = 0.6063, \qquad \alpha = 31.2^\circ$$ ✅
+
+3. **Radius for $30^\circ$.**
+
+   $$R_p + s = \frac{31.83}{\tan 30^\circ} = 55.13 \text{ mm} \quad\Rightarrow\quad R_p = 42.63 \text{ mm}, \qquad r_b = 32.6 \text{ mm}$$ ✅
+
+4. **Answer and check.** <span data-check="31.2" data-unit="deg" data-label="Pressure angle at mid-rise" data-tol="0.3" /> <span data-check="32.6" data-unit="mm" data-label="Base radius for 30 degrees" /> With a 30 mm base radius the angle at mid-rise is $31.2^\circ$, above the limit. A base radius of 32.6 mm brings it to $30^\circ$. Check: Experiment 3 finds that the largest angle drops below $30^\circ$ at a base radius of 33 to 35 mm. The largest angle comes a little before mid-rise, so a full sweep asks for slightly more than this estimate. Round up to 35 mm and read the Pressure angle chart in the simulator. ✅
+
+</Steps>
+
+</details>
+
+### Problem 3: Will the follower jump at 600 rpm
+
+A cam for a labelling head meets the specification of Experiment 6 with a cycloidal rise. The designer checks the contact force where the follower slows down hardest, three quarters of the way up the rise, and the speed at which it would jump.
+
+**Given:**
+- Lift $h = 18$ mm over $\beta = 80^\circ$, cycloidal ($C_a = 6.28$), 600 rpm
+- Follower mass $m = 0.4$ kg, spring rate $k = 20\,000$ N/m, preload $F_0 = 120$ N
+- At $x = 0.75$ of the rise the follower is at $s = h\left(0.75 + \dfrac{1}{2\pi}\right)$ and slows at the peak rate $a_\text{peak} = C_a h\omega^2/\beta^2$
+- Contact force $F = F_0 + k s - m\,a_\text{peak}$
+
+**Find:** the contact force at that point at 600 rpm, and the speed at which it would reach zero.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Peak acceleration at 600 rpm.** $\omega = 62.83$ rad/s, $\beta = 1.396$ rad:
+
+   $$a_\text{peak} = \frac{6.28 \times 18 \times 62.83^2}{1.396^2} = 229.0 \text{ m/s}^2$$ ✅
+
+2. **Spring force at that point.**
+
+   $$s = 18 \times 0.9092 = 16.36 \text{ mm}, \qquad F_0 + k s = 120 + 20\,000 \times 0.01636 = 447.3 \text{ N}$$ ✅
+
+3. **Contact force.**
+
+   $$F = 447.3 - 0.4 \times 229.0 = 447.3 - 91.6 = 355.7 \text{ N}$$ ✅
+
+4. **Jump speed.** The follower jumps when $m\,a_\text{peak}$ reaches 447.3 N, which needs $a_\text{peak} = 1118$ m/s². The acceleration grows with the square of the speed:
+
+   $$n_\text{jump} = 600 \times \sqrt{\frac{1118}{229.0}} = 1326 \text{ rpm}$$ ✅
+
+5. **Answer and check.** <span data-check="355.7" data-unit="N" data-label="Contact force at 600 rpm" /> <span data-check="1326" data-unit="rpm" data-label="Jump speed" /> At 600 rpm the contact force at that point is 355.7 N, so the follower stays on the cam. It would jump near 1326 rpm, more than twice the running speed. Check: the design script of Experiment 6 finds about 1320 rpm for the cycloidal profile on a 10 rpm grid. ✅
+
+</Steps>
+
+</details>
+
+### Problem 4: Rise time and force of a carton pusher
+
+A cartoner pushes one carton per cam turn and runs at 150 cartons per minute. The pusher rises 30 mm over $72^\circ$ of the turn with a modified trapezoid, chosen for its low peak acceleration.
+
+**Given:**
+- Cam speed 150 rpm, one turn per carton
+- Lift $h = 30$ mm over $\beta = 72^\circ$
+- Modified trapezoid $C_a = 4.89$; cycloidal $C_a = 6.28$ for comparison
+- Moving mass of the pusher $m = 0.8$ kg
+
+**Find:** the rise time, the peak acceleration, and the peak inertia force with the modified trapezoid.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Rise time.** One turn takes $60/150 = 0.4$ s:
+
+   $$t = \frac{72}{360} \times 0.4 = 0.080 \text{ s}$$ ✅
+
+2. **Speed and angle in radians.**
+
+   $$\omega = \frac{2\pi \times 150}{60} = 15.71 \text{ rad/s}, \qquad \beta = 1.257 \text{ rad}$$ ✅
+
+3. **Peak acceleration.**
+
+   $$a_\text{peak} = \frac{4.89 \times 30 \times 15.71^2}{1.257^2} = 22\,922 \text{ mm/s}^2 = 22.92 \text{ m/s}^2$$ ✅
+
+4. **Peak inertia force.**
+
+   $$F = 0.8 \times 22.92 = 18.34 \text{ N}$$ ✅
+
+5. **Answer and check.** <span data-check="0.080" data-unit="s" data-label="Rise time" /> <span data-check="22.92" data-unit="m/s²" data-label="Peak acceleration" /> <span data-check="18.34" data-unit="N" data-label="Peak inertia force" /> The pusher rises in 0.080 s, peaks at 22.92 m/s², and needs 18.34 N to accelerate it. Check: a cycloidal rise would peak at $22.92 \times 6.28/4.89 = 29.45$ m/s² and 23.56 N, 28 percent more. The return spring must exceed the inertia force where the pusher slows down, so the modified trapezoid allows a lighter spring. ✅
+
+</Steps>
+
+</details>
 
 <MechanismDesignSimulationComments />
 

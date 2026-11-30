@@ -218,6 +218,25 @@ print(f"At θ=80°: F={effective_load/np.tan(np.deg2rad(80)):.1f} N (very low)")
 
 A warehouse scissor lift must raise 2000 N from a minimum height of 200 mm to a maximum of 1500 mm, using a single-stage mechanism. What link length L and angle range would you choose, and what is the peak actuator force? Would you set the minimum angle to 5 degrees or 15 degrees, and why?
 
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **What the heights demand.** With one stage, $h = L\sin\theta$, so $\sin\theta_{\max}/\sin\theta_{\min} = 1500/200 = 7.5$. Since $\sin\theta_{\max}$ cannot pass 1, the lowest angle must be below $\sin^{-1}(1/7.5) = 7.66^\circ$. ✅
+
+2. **A minimum of 15 degrees.** It would need $\sin\theta_{\max} = 7.5 \sin 15^\circ = 1.94$, which is impossible. One stage cannot start at 15 degrees and reach 1500 mm from 200 mm. ✅
+
+3. **A minimum of 5 degrees.** $L = 200/\sin 5^\circ = 2295$ mm, and the lift reaches 1500 mm at $40.8^\circ$. The peak force is $2000/\tan 5^\circ = 22\,860$ N, plus the share of the arm weight. ✅
+
+4. **A better choice.** Let the top angle be about $60^\circ$: $L = 1500/\sin 60^\circ = 1732$ mm, the lowest angle is $\sin^{-1}(200/1732) = 6.63^\circ$, and the peak force is $2000/\tan 6.63^\circ = 17\,200$ N. ✅
+
+5. **Answer.** Choose $L \approx 1730$ mm with a range of about $6.6^\circ$ to $60^\circ$, and an actuator for about 17.2 kN plus the share of the arm weight. Of the two choices offered, only 5 degrees can work, and it needs a longer arm (2295 mm) and 22.9 kN. A 15 degree start is impossible here for any number of stages, because the ratio of the two heights does not depend on the stage count. To start at 15 degrees, set the lift in a pit so that its own lowest height is larger, or accept a lower top height. ✅
+
+</Steps>
+
+</details>
+
 ---
 
 ## Experiment 2: Comparing Actuator Types
@@ -329,6 +348,23 @@ print(f"\nHorizontal Center requires {max(F_center)/max(F_base):.1f}x the peak f
 ### Design Question
 
 You are designing a lab jack that must be very compact when collapsed. The diagonal actuator has the smallest collapsed footprint. But the horizontal-center uses a lead screw which is self-locking (holds position without power). Which would you choose for a precision lab instrument, and why?
+
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Holding position.** A lead screw with a small lead does not turn back under load, so the platform stays where it is set with no power and no drift. A hydraulic or pneumatic cylinder can creep as its seals leak. ✅
+
+2. **Fine adjustment.** One turn of the screw moves the nut by one lead, so a hand knob or a small motor gives very fine steps of height. ✅
+
+3. **The cost.** The horizontal-center screw needs twice the force of a horizontal-base actuator, because it has half the stroke. For a lab jack this is small: the Lab Jack preset needs only a few hundred newtons. ✅
+
+4. **Answer.** Choose the horizontal-center lead screw. It holds its position without power and adjusts in fine steps, which matter more for a precision instrument than the smallest folded size. The extra force is easy for a screw at these loads. ✅
+
+</Steps>
+
+</details>
 
 ---
 
@@ -456,6 +492,21 @@ print(f"Load reaches the sliding pivot at θ = {theta[np.argmax(margin == 0)]:.0
 
 A car jack must be operated by hand with a screw mechanism. The hand force is the same for symmetric and left-pinned, so the choice depends on other things. Which configuration keeps the load over the middle of the supports as the jack rises, and which is easier to anchor on uneven ground? What about a warehouse lift that uses a hydraulic pump and carries pallets placed in the middle of the platform?
 
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Keeping the load centred.** In the symmetric arrangement both feet slide, so the crossing pin stays under the middle of the platform. In left-pinned the centre moves toward the fixed pin, about 42 mm by $45^\circ$ for the 300 mm lift of this experiment. ✅
+
+2. **Anchoring.** In left-pinned one foot is fixed, so it can be set firmly on the ground and does not slide on an uneven floor. This is why the Car Jack preset is left-pinned. ✅
+
+3. **Answer.** The symmetric arrangement keeps the load over the middle of the supports. The left-pinned arrangement is easier to anchor on uneven ground, which suits a car jack. A warehouse lift with pallets in the middle of the platform should be symmetric. In left-pinned the scissor would move away under the pallet, and the tipping angle at $45^\circ$ would fall from 27.6 to about 19 degrees. ✅
+
+</Steps>
+
+</details>
+
 ---
 
 ## Experiment 4: Multi-Stage Height Multiplication
@@ -552,6 +603,25 @@ for n in [1, 2, 3]:
 ### Design Question
 
 An aerial work platform needs to reach 3.6 meters. You have two options: (A) 3 stages with $L = 1200\ \text{mm}$, or (B) 2 stages with $L = 1800\ \text{mm}$. Both give the same max height. Which has better stability? Which requires less actuator force? Which is easier to transport (collapsed height)?
+
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Same height.** At $70^\circ$ both reach $nL\sin 70^\circ = 3383$ mm. ✅
+
+2. **Stability.** The feet are $L\cos\theta$ apart, so the 1800 mm arms stand on a base 1.5 times wider at the same height. Leaving out the arm weight, the tipping angle at $70^\circ$ is $3.5^\circ$ for A and $5.2^\circ$ for B. B is more stable, and only B passes the 5-degree line. ✅
+
+3. **Actuator force.** $F = nW/\tan\theta$. For a 2000 N load at $10^\circ$: A needs $3 \times 2000/\tan 10^\circ = 34\,030$ N and B needs 22 690 N. B needs a third less. ✅
+
+4. **Transport.** Folded at $10^\circ$ both are $nL\sin 10^\circ = 625$ mm high, before the thickness of the arms is added. A stacks three layers of arms and B only two, so A folds a little taller. B folds longer: $L\cos 10^\circ = 1773$ mm against 1182 mm for A. ✅
+
+5. **Answer.** B is more stable and needs less force. A is shorter when folded, so it fits a smaller vehicle, but it is taller by one layer of arms. For a work platform, stability decides, so choose B and check that its 1.8 m length fits the transport. ✅
+
+</Steps>
+
+</details>
 
 ---
 
@@ -664,6 +734,23 @@ plt.show()
 
 A loading dock leveler must handle both centered pallet loads (UDL-like) and a forklift driving onto one side (offset point load). What safety factor would you design for, and should you use symmetric or left-pinned configuration?
 
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **The worst case.** The forklift is the worse load: a point load off centre, applied with a jolt as the wheels run on. In Experiment 5 the tipping angle at $45^\circ$ falls from 27.6 degrees centred to about 17 at 50 mm and about 4 at 100 mm off centre. ✅
+
+2. **Safety factor.** Size the lift for the forklift case, not the pallet case. Keep the simulator's tipping safety factor at 2 or more (a tipping angle of at least 10 degrees) at the largest offset the forklift can reach. Add a dynamic factor of about 1.5 to 2 on the forklift load for the arms and pins, and keep a stress safety factor of at least 3 on yield, as in Experiment 8. ✅
+
+3. **Configuration.** Use symmetric. Its scissor stays under the middle of the platform, so the margin is the same toward both sides. In left-pinned the scissor moves sideways as the platform rises, so a forklift on one side finds even less margin. ✅
+
+4. **Answer.** Design for the offset point load of the forklift with a tipping safety factor of at least 2, a dynamic factor on the load, and a stress safety factor of at least 3. Use the symmetric configuration. ✅
+
+</Steps>
+
+</details>
+
 ---
 
 ## Experiment 6: Eccentric Loading and Tipping Safety
@@ -765,6 +852,25 @@ for theta_deg in thetas:
 ### Design Question
 
 An aerial work platform must be rated for workers moving around on the platform (dynamic point loads). The platform is 1.5 m wide and workers weigh up to 100 kg. What is the worst-case offset, and does your design pass the 5-degree tipping angle requirement at maximum height?
+
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Worst-case offset.** A worker can stand at the rail, half the platform width from the centre: $1500/2 = 750$ mm, more if the worker leans out. ✅
+
+2. **The design to check.** The Aerial Platform preset: 3 stages, $L = 1200$ mm, arms of 40 kg, at its top angle of $70^\circ$. The feet are $1200\cos 70^\circ = 410$ mm apart, so the supports are only 205 mm from the centre. ✅
+
+3. **Centred load.** With the rated 3000 N in the middle the tipping angle is already only $4.4^\circ$, below 5. ✅
+
+4. **One worker at the rail.** For a 100 kg worker (981 N) at 750 mm the centre of gravity moves $981 \times 750/(981 + 2354) = 221$ mm sideways, past the 205 mm support. The lift tips over. ✅
+
+5. **Answer.** The worst-case offset is 750 mm, and the design fails the 5-degree requirement at full height, even with the load centred. A real aerial platform stands its scissor on a wide chassis: with one worker at the rail it needs a support about 412 mm from the centre on each side for 5 degrees. Add a wide chassis or outriggers, lower the top angle, or limit where the workers can stand. ✅
+
+</Steps>
+
+</details>
 
 ---
 
@@ -875,6 +981,29 @@ print(f"Energy conservation: work/PE = {work[-1]/PE_total[-1]:.4f}")
 
 You need to select a hydraulic power unit for a loading dock leveler ($P = 8000\ \text{N}$, $L = 400\ \text{mm}$, range 5 to 45 degrees). Calculate the peak power requirement. If the hydraulic system is 70% efficient, what motor power rating would you specify? Would a 0.5 HP motor be sufficient?
 
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Effective load.** With the Loading Dock preset (arms of 20 kg): $W_\text{eff} = 8000 + 20 \times 9.81 = 8196$ N. ✅
+
+2. **Peak force.** At the lowest angle:
+
+   $$F = \frac{8196}{\tan 5^\circ} = 93\,683 \text{ N}$$ ✅
+
+3. **Peak power.** At the preset actuator speed of 15 mm/s:
+
+   $$P = 93\,683 \times 0.015 = 1405 \text{ W}$$ ✅
+
+4. **Motor power.** With 70 percent efficiency: $1405/0.70 = 2007$ W, which is 2.69 HP. ✅
+
+5. **Answer.** The peak power is about 1.4 kW at the actuator, so the motor needs about 2.0 kW. A 0.5 HP motor (373 W) is far too small. Specify about 2.2 kW (3 HP). A cheaper choice is to start at $10^\circ$ instead of $5^\circ$: the force halves to 46 500 N and the motor needs only about 1.0 kW. ✅
+
+</Steps>
+
+</details>
+
 ---
 
 ## Experiment 8: Link Stress and Structural Limits
@@ -973,6 +1102,27 @@ for P in loads:
 ### Design Question
 
 Your scissor lift must carry 10,000 N. The current link cross-section ($L/20 \times L/10$) gives a stress of about 167 MPa. You need a safety factor of at least 3.0 against yield for a mild steel link. What minimum cross-section dimensions would you specify? Would you change the height, width, or both?
+
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Allowable stress.** $250/3.0 = 83.3$ MPa, half of the present 167 MPa. ✅
+
+2. **The bending moment.** For the 300 mm link: $W_\text{eff} = 10\,000 + 49 = 10\,049$ N, each arm takes half, and $M = 5025 \times 300/4 = 376\,800$ N·mm. The stress of a rectangle is $\sigma = 6M/(bh^2)$. ✅
+
+3. **Change the height only.** Keep $b = 15$ mm:
+
+   $$h = \sqrt{\frac{6 \times 376\,800}{15 \times 83.3}} = 42.5 \text{ mm}$$ ✅
+
+4. **Change the width only.** Keep $h = 30$ mm: $b = 6 \times 376\,800/(30^2 \times 83.3) = 30.1$ mm. ✅
+
+5. **Answer.** Specify at least 15 x 43 mm (width x height in the plane of bending). Change the height, because the stress falls with its square: the area grows by 43 percent, where a wider bar needs about twice the area for the same result. Check that the deeper arms still fold flat, and that the thin side is not so slender that the arm bends sideways. ✅
+
+</Steps>
+
+</details>
 
 ---
 
@@ -1082,7 +1232,221 @@ plt.show()
 
 You are asked to design a scissor lift for a theater stage that must raise a 2 m x 3 m platform weighing 500 kg from floor level to 2 meters above stage. The lift must be silent (no hydraulic pump noise) and hold position precisely. Which actuator type, configuration, number of stages, and link length would you choose? What is your estimated peak force and motor power?
 
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Actuator.** Silent and precise: an electric motor on a lead screw, the horizontal-center mounting. The screw holds the load without power and moves in fine steps. ✅
+
+2. **Configuration and stages.** Symmetric, so the large platform stays centred over the scissor. One stage is enough: with $L = 2400$ mm the arms fit under the 3 m platform when folded, and 2 m needs $\theta_{\max} = \sin^{-1}(2000/2400) = 56.4^\circ$. ✅
+
+3. **Folded height.** At a lowest angle of $10^\circ$ the platform sits $2400\sin 10^\circ = 417$ mm up, so the lift stands in a pit of that depth to start at stage level. ✅
+
+4. **Peak force.** The load is $500 \times 9.81 = 4905$ N. With arms of 60 kg, $W_\text{eff} = 4905 + 589 = 5494$ N. A horizontal-base actuator would need $5494/\tan 10^\circ = 31\,160$ N; the lead screw needs twice that, about 62 300 N. ✅
+
+5. **Motor power.** The screw moves the half spread, $1200(\cos 10^\circ - \cos 56.4^\circ) = 518$ mm. To rise in 30 s it runs at 17.3 mm/s, so the peak power at the screw is $62\,300 \times 0.0173 = 1077$ W. A self-locking screw is only about 35 percent efficient, so the motor needs about 3.1 kW. ✅
+
+6. **Answer.** An electric lead screw, symmetric, one stage, $L \approx 2.4$ m, in a pit about 420 mm deep. The peak screw force is about 62 kN at $10^\circ$ and the motor about 3 kW. A slower rise or two lifts under the platform would reduce both. Check the figures in the simulator with the horizontal-center actuator. ✅
+
+</Steps>
+
+</details>
+
 ---
+
+## Engineering problems
+
+<InArticleAd />
+
+
+### Problem 1: Force on a workshop lift table
+
+A lift table raises engine parts to a comfortable working height. The hydraulic cylinder joins the two base pivots. The designer checks the platform height and the cylinder force at one angle.
+
+```text
+        load W
+          │
+          ▼
+    o═══════════o   platform
+     ╲         ╱
+      ╲       ╱
+       ╲     ╱      each arm has length L
+        ╲   ╱
+         ╲ ╱
+          o   ◄──── crossing pin
+         ╱ ╲
+        ╱   ╲
+       ╱     ╲
+      ╱ θ     ╲
+     ╱         ╲
+    o───────────o   the actuator pulls the feet
+    ◄──── S ────►   together with force F
+```
+
+**Given:**
+- Arm length $L = 600$ mm, one stage, symmetric, horizontal-base actuator
+- Platform load $P = 3000$ N, arm mass 8 kg each
+- Arm angle $\theta = 25^\circ$
+- $h = nL\sin\theta$, $W_\text{eff} = P + n\,m\,g$, $F = nW_\text{eff}/\tan\theta$
+
+**Find:** the platform height and the actuator force at $\theta = 25^\circ$.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Height.**
+
+   $$h = 600 \times \sin 25^\circ = 600 \times 0.4226 = 253.6 \text{ mm}$$ ✅
+
+2. **Effective load.** Half the weight of the two arms is carried as if it were on the platform:
+
+   $$W_\text{eff} = 3000 + 1 \times 8 \times 9.81 = 3078.5 \text{ N}$$ ✅
+
+3. **Actuator force.**
+
+   $$F = \frac{3078.5}{\tan 25^\circ} = \frac{3078.5}{0.4663} = 6602 \text{ N}$$ ✅
+
+4. **Answer and check.** <span data-check="253.6" data-unit="mm" data-label="Platform height" /> <span data-check="6602" data-unit="N" data-label="Actuator force" /> The platform is at 253.6 mm and the cylinder pulls with 6602 N, more than twice the load. Check: below $45^\circ$ the tangent is less than 1, so the force must be larger than the load, and the mechanical advantage $3000/6602 = 0.45$ is below 1. Set these values in the simulator and read the info bar at $25^\circ$. ✅
+
+</Steps>
+
+</details>
+
+### Problem 2: Screw torque of an electric lift table
+
+An electric lift table in a packing station uses a lead screw between the arm midpoints. The motor must start the table from its lowest position.
+
+**Given:**
+- Electric Table preset: $L = 350$ mm, one stage, platform load 1500 N, arms of 8 kg, horizontal-center lead screw
+- Lowest angle $\theta = 10^\circ$
+- The horizontal-center screw needs twice the force of a horizontal-base actuator
+- Screw lead 4 mm per turn, screw efficiency $\eta = 0.35$; screw torque $T = \dfrac{F\,\ell}{2\pi\eta}$
+
+**Find:** the screw force at $10^\circ$ and the torque the motor must give the screw.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Effective load.**
+
+   $$W_\text{eff} = 1500 + 8 \times 9.81 = 1578.5 \text{ N}$$ ✅
+
+2. **Horizontal-base force.**
+
+   $$F_\text{base} = \frac{1578.5}{\tan 10^\circ} = \frac{1578.5}{0.1763} = 8952 \text{ N}$$ ✅
+
+3. **Screw force.**
+
+   $$F = 2 \times 8952 = 17\,904 \text{ N}$$ ✅
+
+4. **Screw torque.**
+
+   $$T = \frac{17\,904 \times 0.004}{2\pi \times 0.35} = \frac{71.62}{2.199} = 32.57 \text{ Nm}$$ ✅
+
+5. **Answer and check.** <span data-check="17904" data-unit="N" data-label="Screw force" /> <span data-check="32.57" data-unit="Nm" data-label="Screw torque" /> The screw pulls with 17 904 N at the bottom and needs 32.57 Nm. Check: the screw efficiency is below 50 percent, which is what makes it self-locking, so the table holds its height when the power is off. The price is that about two thirds of the motor work turns into heat in the screw. A small motor needs a gearbox to give this torque. ✅
+
+</Steps>
+
+</details>
+
+### Problem 3: Tipping margin with a pallet off centre
+
+A work platform with a 400 mm arm carries a 2000 N load. The load is placed 50 mm from the middle of the platform, and the platform is near the top of its travel.
+
+```text
+          ┊   e = 50 mm
+          ┊◄──►│
+          ┊    │ P = 2000 N
+          ┊    ▼
+    o═══════════o   platform
+     ╲         ╱
+      ╲       ╱
+       ╲     ╱
+        ╲   ╱
+         ╲ ╱
+          o
+         ╱ ╲
+        ╱   ╲
+       ╱     ╲
+      ╱ θ     ╲
+     ╱         ╲
+    o───────────o
+    ◄──── S ────►
+```
+
+**Given:**
+- $L = 400$ mm, one stage, symmetric, arms of 5 kg each, $\theta = 60^\circ$
+- Point load $P = 2000$ N at $e = 50$ mm from the centre
+- The simulator's model: supports at $\pm\frac{L}{2}\cos\theta$; arm weight at half the height; tipping angle $= \tan^{-1}(\text{margin}/y_\text{CoG})$; safety factor $=$ tipping angle $/ 5^\circ$
+
+**Find:** the tipping angle and the safety factor.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Geometry.** Support half-width $200\cos 60^\circ = 100$ mm. Height $h = 400\sin 60^\circ = 346.4$ mm. Arm weight $2 \times 5 \times 9.81 = 98.1$ N, total $W = 2098.1$ N. ✅
+
+2. **Centre of gravity.**
+
+   $$x_\text{CoG} = \frac{2000 \times 50}{2098.1} = 47.7 \text{ mm}, \qquad y_\text{CoG} = \frac{2000 \times 346.4 + 98.1 \times 173.2}{2098.1} = 338.3 \text{ mm}$$ ✅
+
+3. **Margin.** The distance from the CoG to the nearer support: $100 - 47.7 = 52.3$ mm. ✅
+
+4. **Tipping angle and safety factor.**
+
+   $$\tan^{-1}\frac{52.3}{338.3} = 8.79^\circ, \qquad \text{SF} = \frac{8.79}{5} = 1.76$$ ✅
+
+5. **Answer and check.** <span data-check="8.79" data-unit="deg" data-label="Tipping angle" data-tol="0.1" /> <span data-check="1.76" data-label="Safety factor" /> The tipping angle is $8.79^\circ$, a safety factor of 1.76, below the target of 2. Check: with the load centred the same lift has $16.5^\circ$, so 50 mm of offset takes almost half the margin. Experiment 6 finds the 2.0 line at about 45 mm for this lift. Set a point load at 50 mm in the simulator and read the Stability tab at $60^\circ$. ✅
+
+</Steps>
+
+</details>
+
+### Problem 4: Sizing the cylinder of a lift table
+
+A lift table for a production line uses one hydraulic cylinder between the base pivots. The designer has a cylinder with a 50 mm bore and needs the pressure and the flow at the start of the lift, where the force is largest.
+
+**Given:**
+- $L = 600$ mm, one stage, symmetric, horizontal-base
+- Platform load 4000 N, arms of 12 kg each, range $12^\circ$ to $60^\circ$
+- Cylinder bore 50 mm, actuator speed 25 mm/s
+- $p = F/A$, power $= F v$, flow $Q = A v$
+
+**Find:** the peak cylinder force, the pressure it needs, and the peak power.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Effective load.**
+
+   $$W_\text{eff} = 4000 + 12 \times 9.81 = 4117.7 \text{ N}$$ ✅
+
+2. **Peak force at $12^\circ$.**
+
+   $$F = \frac{4117.7}{\tan 12^\circ} = \frac{4117.7}{0.2126} = 19\,372 \text{ N}$$ ✅
+
+3. **Pressure.** $A = \pi \times 50^2/4 = 1963.5$ mm²:
+
+   $$p = \frac{19\,372}{1963.5} = 9.87 \text{ MPa} = 98.7 \text{ bar}$$ ✅
+
+4. **Peak power and flow.**
+
+   $$P = 19\,372 \times 0.025 = 484.3 \text{ W}, \qquad Q = 1963.5 \times 25 = 49\,090 \text{ mm}^3/\text{s} = 2.95 \text{ L/min}$$ ✅
+
+5. **Answer and check.** <span data-check="19372" data-unit="N" data-label="Peak cylinder force" /> <span data-check="9.87" data-unit="MPa" data-label="Pressure" /> <span data-check="484.3" data-unit="W" data-label="Peak power" /> The cylinder needs 19 372 N, a pressure of 9.87 MPa (98.7 bar), and 484 W at the start of the lift. Check: $p \times Q = 9.87 \times 49\,090 = 484\,500$ mW, the same 484 W. A common small power unit runs at 150 to 200 bar, so this bore leaves room. The pump must supply the 2.95 L/min divided by its efficiency. ✅
+
+</Steps>
+
+</details>
 
 <MechanismDesignSimulationComments />
 

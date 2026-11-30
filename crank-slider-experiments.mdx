@@ -387,6 +387,25 @@ plt.show()
 
 With $r = 50\ \text{mm}$ and $l = 150\ \text{mm}$, raise the offset to the slider's limit of $e = 50\ \text{mm}$ and read the ratio in the time domain (it is only about 1.2). Why can an offset slider-crank not reach the ratio of 1.7 or more that a real shaper needs? The offset must stay below $l - r$ for the mechanism to assemble. This limit is why production shapers use the **crank-and-slotted-lever** mechanism, worked through in the [planar-mechanics quick-return application](/education/planar-mechanics/position-analysis-planar-linkages/#application-5-quick-return-position-a-slider-crank-inversion). For a strong case here, set $r = 60$, $l = 120$, $e = 50$ (the **Quick-Return (offset)** preset, where the simulator lists it): the ratio is about 1.6.
 
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Where the ratio comes from.** The two dead centers sit at $\theta_1 = \sin^{-1}\dfrac{e}{l + r}$ and $\theta_2 = 180^\circ + \sin^{-1}\dfrac{e}{l - r}$. One stroke takes $\theta_2 - \theta_1$ of the turn and the other takes the rest. ✅
+
+2. **At the slider's limit.** For $r = 50$, $l = 150$, $e = 50$: $\sin^{-1}(50/200) = 14.48^\circ$ and $\sin^{-1}(50/100) = 30.00^\circ$. The strokes take $195.52^\circ$ and $164.48^\circ$, a ratio of $195.52/164.48 = 1.19$. ✅
+
+3. **What a ratio of 1.7 needs.** For $r = 60$, $l = 120$ the ratio is 1.58 at $e = 50$ and reaches 1.7 only at $e = 54.0$ mm, close to the limit $l - r = 60$ mm. The angle term $\sin^{-1}\dfrac{e}{l - r}$ grows fast only when $e$ comes close to $l - r$. ✅
+
+4. **The price.** The rod angle is largest at $\theta = 270^\circ$, where $\sin\phi = (r + e)/l$. At $e = 54.0$ that gives $\phi = 71.8^\circ$, so the transmission angle falls to $18.2^\circ$. Most of the rod force then pushes the slider into its guide, and the mechanism jams under a cutting load. ✅
+
+5. **Answer.** A large ratio needs an offset close to $l - r$. There the rod meets the slider path at a steep angle, the transmission angle falls far below 40 degrees, and the slider jams. The assembly limit and the transmission angle together keep a practical offset slider-crank near 1.2 to 1.5. The crank-and-slotted-lever reaches 1.7 and more with a good transmission angle, which is why shapers use it. ✅
+
+</Steps>
+
+</details>
+
 ## Experiment 3: Rod-to-Crank Ratio and Smoothness
 
 <InArticleAd />
@@ -567,6 +586,27 @@ $$x = r\cos\theta + \sqrt{l^2 - (r\sin\theta - e)^2}$$
 
 For the mechanism to work at all angles, what must be true about the term under the square root? At what crank angle is the constraint most critical?
 
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **The term under the root.** A real position needs $l^2 - (r\sin\theta - e)^2 \geq 0$, so $\lvert r\sin\theta - e \rvert \leq l$ at every crank angle. ✅
+
+2. **Its largest value.** $r\sin\theta$ runs from $-r$ to $+r$. For $e \geq 0$ the largest size of $r\sin\theta - e$ is $r + e$, at $\theta = 270^\circ$. For $e < 0$ it is $r + \lvert e \rvert$, at $\theta = 90^\circ$. With $e = 0$ both angles are equally critical. ✅
+
+3. **The rule.** The mechanism turns fully only when
+
+   $$l \geq r + \lvert e \rvert$$
+
+   For $r = 50$ and $e = 30$ that is $l \geq 80$ mm, which Step 5 of this experiment tests. ✅
+
+4. **Answer.** The term under the square root must never be negative, which gives $l \geq r + \lvert e \rvert$. The most critical angle is the one where the crank stands at right angles to the slider path on the side away from the offset: $270^\circ$ for a positive offset, $90^\circ$ for a negative one, and both for zero offset. ✅
+
+</Steps>
+
+</details>
+
 ### Expected Results
 
 - The constraint is $l \geq r + |e|$
@@ -727,6 +767,23 @@ for angle in [0, 30, 60, 90, 120, 150, 180]:
 
 A coining press needs maximum force at the bottom of its stroke. Should the pressing action happen at TDC, BDC, or mid-stroke? Why? What does this tell you about where to position the workpiece relative to the dead center?
 
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Where the force is large.** The force on the slider for one unit of crank torque is $1/\lvert dx/d\theta \rvert$. It grows without limit at both dead centers, where the slider stops, and it is smallest near mid-stroke. So the pressing must happen next to a dead center, never at mid-stroke. ✅
+
+2. **Which dead center.** The work is pressed at the end of the stroke toward the work. In a press with the crank above the ram, the ram is lowest when crank and rod are stretched out in one line. The simulator calls this position TDC ($\theta = 0$), and press makers call it bottom dead center, because the ram is at the bottom. ✅
+
+3. **Numbers for $r = 50$, $l = 150$.** With 10 Nm at the crank the ram force is about 867 N at $10^\circ$ before the dead center, 1720 N at $5^\circ$ and 4300 N at $2^\circ$. The ram is then 1.01 mm, 0.25 mm and 0.04 mm from the end of its stroke. ✅
+
+4. **Answer.** Press next to the dead center where the ram is at the end of its stroke into the work. Set the workpiece so that the ram meets it a few degrees before that dead center, within about a millimetre of the end of the stroke, because a coin needs a large force over a very short distance. The crank must still pass through the dead center, so the press needs a flywheel to carry it, and the frame and rod must be strong enough for the very large force there. ✅
+
+</Steps>
+
+</details>
+
 ## Experiment 6: Force Analysis and Motor Sizing
 
 <InArticleAd />
@@ -839,6 +896,27 @@ plt.show()
 
 The torque curve varies widely through the cycle. A motor delivering constant torque would alternately accelerate and decelerate the crank. How would you size a flywheel to smooth this out? The energy stored in a flywheel is $E = \frac{1}{2}I\omega^2$, with $I$ its moment of inertia. From your torque data, estimate the energy fluctuation per cycle.
 
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Work in one cycle.** For the 500 N of the script, $r = 50$, $l = 150$, the slider force acts against the motion on both strokes. Each stroke is 0.1 m, so the work per turn is $2 \times 500 \times 0.1 = 100$ J. ✅
+
+2. **Mean torque.** A motor that gives a steady torque must supply $100/(2\pi) = 15.92$ Nm. The demand swings from zero at the dead centers to a peak of 26.37 Nm. ✅
+
+3. **Energy fluctuation.** Where the demand is above the mean the flywheel gives energy, and where it is below the mean it takes energy back. Adding up $\int (T - T_\text{mean})\,d\theta$ over the turn, the largest swing between surplus and deficit is $\Delta E = 14.95$ J. ✅
+
+4. **Flywheel size.** A flywheel holds the speed within a fraction $C_s$ of the mean speed when $I = \dfrac{\Delta E}{C_s\,\omega^2}$. At 60 RPM ($\omega = 6.283$ rad/s) and $C_s = 0.05$:
+
+   $$I = \frac{14.95}{0.05 \times 6.283^2} = 7.57 \text{ kg·m}^2$$ ✅
+
+5. **Answer.** The energy fluctuation is about 15 J per cycle, 15 percent of the 100 J of work. On the crank shaft at 60 RPM the flywheel needs about 7.6 kg·m², which is large. Put it on the motor shaft instead: through a gearbox of ratio 10 the motor turns 10 times faster, and the inertia needed falls by $10^2$ to about 0.076 kg·m². This is why presses put the flywheel on the fast shaft. ✅
+
+</Steps>
+
+</details>
+
 ## Experiment 7: Comparing Presets (Real Applications)
 
 <InArticleAd />
@@ -886,6 +964,21 @@ The $10\ \text{mm}$ offset of the press preset gives a ratio of only 1.03: it sh
 ### Analysis Question
 
 Why does the hydraulic press have an offset but the IC engine does not? Think about what each machine needs: the engine needs equal, balanced strokes at high speed; the press gains from a slow power stroke and a fast return.
+
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **What the offset gives the press.** With $r = 60$, $l = 180$, $e = 10$ the dead centers sit at $2.39^\circ$ and $184.78^\circ$. One stroke takes $182.39^\circ$ of the turn and the other $177.61^\circ$, a ratio of 1.03. Set up so that the long stroke is the working stroke, the press works slowly and returns a little faster. ✅
+
+2. **What an offset would cost the engine.** An engine runs at high speed and its two strokes must match, for steady power and good balance. An offset makes the strokes unequal and makes the rod lean more on one side of the turn, so the piston presses harder against one wall of the cylinder. That wears the cylinder and wastes power. ✅
+
+3. **Answer.** The press gains from the offset, a slow working stroke and a faster return, and it runs slowly, so the side force does not matter. The engine needs equal, balanced strokes at high speed, so it has no offset. Some engines do offset the wrist pin by a millimetre or two to make the piston quieter, but that is far too small to change the strokes. ✅
+
+</Steps>
+
+</details>
 
 ## Experiment 8: Parametric Sensitivity Study
 
@@ -1031,18 +1124,241 @@ print(f"Doubling speed 60->120 RPM: {peak_accel(50,150,0,120)/peak_accel(50,150,
 
 You are designing a mechanism that must keep peak acceleration below $5000\ \text{mm/s}^2$. Using your sensitivity data, what combinations of $r$, $l$, and RPM satisfy this constraint? Is there a single "best" design, or is it a trade-off?
 
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **The rule.** The peak acceleration is at TDC: $a_{\max} = r\omega^2(1 + r/l)$. The design must keep $r\omega^2(1 + r/l) < 5000$ mm/s². ✅
+
+2. **At 60 RPM.** $\omega^2 = 39.48$, so $r(1 + r/l)$ may be up to 126.6 mm. Every case of the study passes: $r = 50$, $l = 150$ gives 2632 mm/s². ✅
+
+3. **At 90 RPM.** $\omega^2 = 88.83$, so $r(1 + r/l) < 56.3$ mm. $r = 50$ fails with both $l = 150$ (5922) and $l = 200$ (5552). $r = 40$ passes with $l = 150$ (4501) and $l = 200$ (4264). ✅
+
+4. **At 120 RPM.** $\omega^2 = 157.9$, so $r(1 + r/l) < 31.7$ mm. Only a short crank passes, for example $r = 25$, $l = 100$ (4935 mm/s²). For $r = 50$, $l = 150$ the highest speed is $\sqrt{5000/66.67} = 8.66$ rad/s, which is 82.7 RPM. ✅
+
+5. **Answer.** Many combinations pass: low speed with any crank of the study, 90 RPM with $r = 40$ mm, or 120 RPM with a crank near 25 mm. There is no single best design. The stroke is $2r$ and the output rate is set by the RPM, and the acceleration grows with the square of the RPM but only a little faster than $r$. So for a given output, a longer stroke at a lower speed is easier on the bearings, and a longer rod helps a little. The choice is a trade-off between stroke, speed, size and inertia load. ✅
+
+</Steps>
+
+</details>
+
+## Engineering problems
+
+<InArticleAd />
+
+
+### Problem 1: Stroke of a carton pusher
+
+A packaging line pushes cartons from a conveyor onto a pallet with an in-line crank-slider. The designer checks the stroke and how far the pusher has come back from its end position when the crank has turned 60 degrees.
+
+```text
+           o  crank end
+          / \
+         /   \   rod l
+crank r /     \
+       /       \
+      /         \ +-------+
+     O           \|   o   |---> x
+   pivot          +-------+
+   ================================
+             slider path
+```
+
+**Given:**
+- Crank $r = 40$ mm, rod $l = 160$ mm, no offset (the IC Engine preset geometry)
+- $x = r\cos\theta + \sqrt{l^2 - r^2\sin^2\theta}$, with $\theta = 0$ at TDC
+
+**Find:** the stroke, the slider position at $\theta = 60^\circ$, and how far the slider is then from its TDC position.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Dead centers.** At TDC $x = r + l = 200$ mm. At BDC $x = l - r = 120$ mm. ✅
+
+2. **Stroke.**
+
+   $$\text{stroke} = 200 - 120 = 80 \text{ mm} = 2r$$ ✅
+
+3. **Position at $60^\circ$.**
+
+   $$x = 40 \times 0.5 + \sqrt{160^2 - (40 \times 0.8660)^2} = 20 + \sqrt{25600 - 1200} = 20 + 156.20 = 176.20 \text{ mm}$$ ✅
+
+4. **Distance from TDC.**
+
+   $$200 - 176.20 = 23.80 \text{ mm}$$ ✅
+
+5. **Answer and check.** <span data-check="80" data-unit="mm" data-label="Stroke" /> <span data-check="176.2" data-unit="mm" data-label="Position at 60 degrees" /> <span data-check="23.8" data-unit="mm" data-label="Distance from TDC" /> The stroke is 80 mm. At $60^\circ$ the slider is at 176.20 mm, 23.80 mm back from TDC. Check: a sine-wave model gives $r(1 - \cos 60^\circ) = 20$ mm. The real value is larger, because the rod tilts and pulls the slider back a little more. Load the IC Engine preset and hover over the displacement chart at $60^\circ$ to see the same value. ✅
+
+</Steps>
+
+</details>
+
+### Problem 2: Quick return of an offset feeder
+
+A labelling machine feeds bottles with an offset crank-slider. The slow stroke pushes the bottle and the fast stroke returns empty. The designer needs the time ratio, the stroke and the time of the slow stroke.
+
+```text
+          o  crank end
+         / \
+        /   \   rod l
+crank  /     \
+  r   /       \
+     O pivot   \
+     │          \
+     │ e         \+-------+
+     ▼            |   o   |---> x
+                  +-------+
+    =============================
+            slider path
+```
+
+**Given:**
+- Crank $r = 40$ mm, rod $l = 140$ mm, offset $e = 50$ mm
+- Crank speed 30 RPM, constant
+- Dead centers at $\theta_1 = \sin^{-1}\dfrac{e}{l + r}$ and $\theta_2 = 180^\circ + \sin^{-1}\dfrac{e}{l - r}$
+- Stroke $= \sqrt{(l + r)^2 - e^2} - \sqrt{(l - r)^2 - e^2}$
+
+**Find:** the quick-return ratio, the stroke, and the time of the slow stroke.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Dead centers.**
+
+   $$\theta_1 = \sin^{-1}\frac{50}{180} = 16.13^\circ, \qquad \theta_2 = 180^\circ + \sin^{-1}\frac{50}{100} = 210.00^\circ$$ ✅
+
+2. **Crank angle of each stroke.** The slow stroke takes $210.00 - 16.13 = 193.87^\circ$ and the fast one $360 - 193.87 = 166.13^\circ$. ✅
+
+3. **Ratio.**
+
+   $$\frac{193.87}{166.13} = 1.167$$ ✅
+
+4. **Stroke.**
+
+   $$\sqrt{180^2 - 50^2} - \sqrt{100^2 - 50^2} = 172.92 - 86.60 = 86.31 \text{ mm}$$ ✅
+
+5. **Time of the slow stroke.** One turn at 30 RPM takes 2 s, so
+
+   $$t = \frac{193.87}{360} \times 2 = 1.077 \text{ s}$$ ✅
+
+6. **Answer and check.** <span data-check="1.167" data-label="Quick-return ratio" /> <span data-check="86.31" data-unit="mm" data-label="Stroke" /> <span data-check="1.077" data-unit="s" data-label="Time of the slow stroke" /> The ratio is 1.167, the stroke 86.31 mm, and the slow stroke takes 1.077 s against 0.923 s for the return. Check: the offset makes the stroke a little longer than $2r = 80$ mm, as the Key Terms say. The mechanism assembles, because $l = 140$ is more than $r + e = 90$, and the smallest transmission angle is $90^\circ - \sin^{-1}(90/140) = 50.0^\circ$, above 40. Set these values in the simulator, switch to the time axis, and read the two stroke times. ✅
+
+</Steps>
+
+</details>
+
+### Problem 3: Motor torque of a foam cutter
+
+A reciprocating blade cuts foam blocks for packaging. The foam resists the blade with about 800 N on both strokes. The designer needs the crank torque at one angle and the steady torque a motor must give on average.
+
+```text
+           o  crank end
+          / \
+         /   \   rod l
+crank r /     \
+       /       \
+      /         \ +-------+
+     O           \|   o   |---> x
+   pivot          +-------+
+   ================================
+             slider path
+```
+
+**Given:**
+- Crank $r = 50$ mm, rod $l = 200$ mm, no offset
+- Resisting force $F = 800$ N on both strokes; link inertia left out
+- Crank angle $\theta = 60^\circ$
+- $T = F\,v/\omega = F\,\lvert dx/d\theta \rvert$, with $\left\lvert \dfrac{dx}{d\theta} \right\rvert = r\left(\sin\theta + \dfrac{r\sin\theta\cos\theta}{l\cos\phi}\right)$ and $\sin\phi = \dfrac{r\sin\theta}{l}$
+
+**Find:** the crank torque at $\theta = 60^\circ$ and the mean torque over one turn.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Rod angle.**
+
+   $$\sin\phi = \frac{50 \times 0.8660}{200} = 0.2165, \qquad \phi = 12.50^\circ, \qquad \cos\phi = 0.9763$$ ✅
+
+2. **Rate of slider travel.** The second term is $\dfrac{50 \times 0.8660 \times 0.5}{200 \times 0.9763} = 0.1109$:
+
+   $$\left\lvert \frac{dx}{d\theta} \right\rvert = 50 \times (0.8660 + 0.1109) = 48.85 \text{ mm/rad}$$ ✅
+
+3. **Torque at $60^\circ$.**
+
+   $$T = 800 \times 0.04885 = 39.08 \text{ Nm}$$ ✅
+
+4. **Mean torque.** The work in one turn is the force times two strokes of 0.1 m: $2 \times 800 \times 0.1 = 160$ J. Over $2\pi$ radians:
+
+   $$T_\text{mean} = \frac{160}{2\pi} = 25.46 \text{ Nm}$$ ✅
+
+5. **Answer and check.** <span data-check="39.08" data-unit="Nm" data-label="Torque at 60 degrees" /> <span data-check="25.46" data-unit="Nm" data-label="Mean torque" /> The crank needs 39.08 Nm at $60^\circ$ and 25.46 Nm on average. Check: at $90^\circ$ the second term is zero and $T = 800 \times 0.050 = 40.0$ Nm, close to the value at $60^\circ$, as expected near the peak. A motor sized for the mean alone would stall near the peak, so the drive needs a flywheel or a motor sized for about 40 Nm. Set the force to 800 N in the simulator and hover over the torque chart at $60^\circ$. ✅
+
+</Steps>
+
+</details>
+
+### Problem 4: Inertia force on a compressor wrist pin
+
+A small air compressor runs at 1450 RPM. The wrist pin must carry the force that stops the piston and sends it back at each end of the stroke. A sine-wave model gives the same force at both ends, and the designer wants the real values.
+
+**Given:**
+- Crank $r = 30$ mm, rod $l = 120$ mm, no offset (the Air Compressor preset geometry)
+- Crank speed 1450 RPM, constant
+- Mass of the piston and wrist pin $m = 0.60$ kg
+- Acceleration at TDC $r\omega^2(1 + r/l)$, at BDC $r\omega^2(1 - r/l)$, in size
+
+**Find:** the inertia force on the wrist pin at TDC and at BDC.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Crank speed.**
+
+   $$\omega = \frac{2\pi \times 1450}{60} = 151.84 \text{ rad/s}, \qquad r\omega^2 = 0.030 \times 151.84^2 = 691.7 \text{ m/s}^2$$ ✅
+
+2. **Accelerations.** With $r/l = 0.25$:
+
+   $$a_\text{TDC} = 691.7 \times 1.25 = 864.6 \text{ m/s}^2, \qquad a_\text{BDC} = 691.7 \times 0.75 = 518.8 \text{ m/s}^2$$ ✅
+
+3. **Forces.**
+
+   $$F_\text{TDC} = 0.60 \times 864.6 = 518.8 \text{ N}, \qquad F_\text{BDC} = 0.60 \times 518.8 = 311.3 \text{ N}$$ ✅
+
+4. **Answer and check.** <span data-check="518.8" data-unit="N" data-label="Inertia force at TDC" /> <span data-check="311.3" data-unit="N" data-label="Inertia force at BDC" /> The wrist pin carries 518.8 N at TDC and 311.3 N at BDC. Check: the sine-wave model gives $0.60 \times 691.7 = 415.0$ N at both ends, 20 percent low at TDC. The pin must be sized for the TDC value. The simulator's Air Compressor preset shows the same shape at 90 RPM: the acceleration at 0 degrees is larger than at 180 degrees. ✅
+
+</Steps>
+
+</details>
+
 ## Writing Your Lab Report
 
 <InArticleAd />
 
 
-After completing all experiments, compile your findings into a lab report:
+After completing all experiments, compile your findings into a lab report. Check your own numbers against each experiment's Expected Results before you write.
 
-1. State the objective of each experiment and the parameters you used
-2. Present your data tables with the values you recorded
-3. Include the plots from the Python scripts as figures
-4. Compare your predictions with the simulator values and discuss any differences
-5. Answer the design questions with data from your experiments
+**What to hand in:**
+
+- The objective of each experiment and the settings you used
+- Your data tables, filled in with the values you recorded
+- The plots from the Python scripts, as numbered figures
+- Your hand predictions beside the simulator values, with the difference in percent and one sentence on its cause
+- Your answers to the design and analysis questions, each one using numbers from your own data
+
+| Part of the report | Full marks | Part marks | Not yet |
+|---|---|---|---|
+| Data and plots | Every table filled, units given, plots labelled and numbered | Most tables filled, some units or labels missing | Tables empty or plots without labels |
+| Predictions and simulator | Each prediction beside its simulator value, with the error and a reason | Values side by side, no reason for the differences | Simulator values only |
+| Design questions | Each answer uses your own numbers and states the trade-off | Answers correct in words, few numbers | Answers missing or guessed |
 
 <MechanismDesignSimulationComments />
 

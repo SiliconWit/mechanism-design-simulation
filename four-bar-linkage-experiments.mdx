@@ -244,6 +244,23 @@ if sim_data:
 
 You need a mechanism where the input crank makes full rotations but the output oscillates. Which link must be the shortest? What happens if manufacturing errors make one link $2\,\text{mm}$ longer than specified, pushing $s+l$ past the boundary?
 
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Which bar is shortest.** The crank must be the shortest bar, and the lengths must pass $s + l \leq p + q$. Then the crank turns fully and the follower swings: a crank-rocker. ✅
+
+2. **What a 2 mm error does.** A bar 2 mm too long either adds 2 mm to $s + l$ (when it is the crank or the longest bar) or adds 2 mm to $p + q$ (otherwise). The first case is the dangerous one: the margin $p + q - (s + l)$ shrinks by 2 mm. ✅
+
+3. **An example near the boundary.** Take $a = 59$, $b = 120$, $c = 80$, $d = 100$: the margin is only 1 mm. A crank cut 2 mm long, $a = 61$, gives $s + l = 181 > 180$. The chain then cannot close within about $6.5^\circ$ of $\theta_2 = 0$, so the crank locks there and the motor stalls. ✅
+
+4. **Answer.** The crank must be the shortest bar. If a length error pushes $s + l$ past $p + q$, the linkage becomes non-Grashof: the crank cannot pass a band of angles near $\theta_2 = 0$, and a motor that drives it stalls or bends a bar. Even at $a = 59$ the linkage is useless, because its smallest transmission angle is only $5.3^\circ$. Keep the margin well above the tolerances, as the preset does with its 20 mm. ✅
+
+</Steps>
+
+</details>
+
 ## Experiment 2: Transmission Angle and Mechanism Quality
 
 <InArticleAd />
@@ -388,9 +405,47 @@ plt.show()
 
 You are designing a mechanism for a packaging machine that must transmit force reliably at all positions. What minimum transmission angle would you require? How would you adjust link lengths to achieve it?
 
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **The requirement.** Ask for at least $40^\circ$ over the whole turn, and $45^\circ$ or more for a fast machine or a heavy load. At $40^\circ$ the coupler still turns the follower with $\sin 40^\circ = 64$ percent of its push. ✅
+
+2. **Where the minimum sits.** For a crank-rocker the transmission angle is extreme when the crank lies along the ground line, so that A is at a distance $d - a$ or $d + a$ from $O_4$:
+
+   $$\cos\mu = \frac{b^2 + c^2 - (d \mp a)^2}{2bc}$$
+
+   For the preset ($a = 40$, $b = 120$, $c = 80$, $d = 100$) this gives $26.4^\circ$ and $86.4^\circ$. ✅
+
+3. **What to change.** The minimum rises when the coupler and the follower come closer in length and when the crank gets shorter compared with the others. A coupler of 90 mm instead of 120 mm gives $40.8^\circ$, and the improved set of this experiment ($a = 30$, $b = 100$, $c = 90$, $d = 100$) gives $42.8^\circ$. ✅
+
+4. **Answer.** Require at least $40^\circ$, better $45^\circ$. Shorten the crank or the coupler, or bring the coupler and the follower closer in length, and check both extremes with the formula. Each change also changes the follower swing (it falls from $73.8^\circ$ to $62.1^\circ$ with the 90 mm coupler), so check that the swing still does its job. ✅
+
+</Steps>
+
+</details>
+
 ### Challenge: Quick-Return Time Ratio
 
 The follower of a crank-rocker takes longer over one swing than over the other. Switch the x-axis to Time and measure both swings with the crank-rocker preset (the ratio is about 1.36). Then add a ground offset of $e=30\,\text{mm}$. Does the ratio change? It matters for machines that need a fast idle return.
+
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Ends of the swing.** With no offset the follower reverses at $\theta_2 = 24.2^\circ$ and $231.3^\circ$. One swing takes $152.8^\circ$ of the crank turn and the other $207.2^\circ$. ✅
+
+2. **Ratio at zero offset.** $207.2/152.8 = 1.36$, as the challenge says. ✅
+
+3. **With $e = 30$ mm.** The reversals move to $42.4^\circ$ and $246.0^\circ$. The swings take $156.5^\circ$ and $203.6^\circ$, a ratio of 1.30. ✅
+
+4. **Answer.** Yes, the ratio changes: it falls from 1.36 to 1.30 with this offset, because the effective ground gets longer and the linkage becomes a little more even. For a fast return you choose the lengths for the ratio first, and then check the offset that the frame forces on you. ✅
+
+</Steps>
+
+</details>
 
 ## Experiment 3: Comparing the Four Presets
 
@@ -540,9 +595,49 @@ plt.show()
 
 A windshield wiper needs oscillating output from a rotating motor. Which preset matches this requirement? A conveyor belt needs both sprockets to rotate continuously. Which preset fits? What makes the parallelogram special for applications like bus doors and drafting machines?
 
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Wiper.** A wiper needs a swing from a motor that turns fully. That is the crank-rocker: its shortest bar is the crank. ✅
+
+2. **Conveyor.** Two sprockets that both turn fully need the double-crank, whose shortest bar is the ground. The parallelogram also turns both cranks fully at the same speed. ✅
+
+3. **Parallelogram.** With $a = c$ and $b = d$ the coupler never rotates: every point on it moves on a circle of the crank radius, and the follower angle equals the crank angle. A bus door panel fixed to the coupler stays upright as it swings out, and the arm of a drafting machine keeps its scale at the same angle anywhere on the board. ✅
+
+4. **Answer.** Wiper: crank-rocker. Conveyor: double-crank, or a parallelogram when the two shafts must turn in step. The parallelogram is special because its coupler moves without turning. It needs a guard at the change points, where all bars lie in one line: Experiment 3 shows that past $180^\circ$ it can switch to the antiparallelogram, so real machines add a second linkage or a stop. ✅
+
+</Steps>
+
+</details>
+
 ### Challenge: Find Your Own Application
 
 Estimate the bar lengths of a real mechanism near you (a door closer, a folding chair, a car hood hinge, locking pliers). Enter them in the simulator. Which type of four-bar is it, and what is its transmission angle range?
+
+<details>
+<summary>**Answer**</summary>
+
+A model answer, for a desk fan that swings from side to side. Your own mechanism will have other numbers, but the steps are the same.
+
+<Steps>
+
+1. **Measure.** Inside the gearbox of the fan: crank $a \approx 10$ mm, coupler $b \approx 50$ mm, the swinging arm $c \approx 30$ mm, and the distance between the two fixed pivots $d \approx 45$ mm. ✅
+
+2. **Classify.** $s + l = 10 + 50 = 60$ and $p + q = 30 + 45 = 75$. Grashof, with the crank as the shortest bar: a crank-rocker, which is what a fan needs, a motor turning one way and a head that swings. ✅
+
+3. **Transmission angle.** With A at $d - a = 35$ mm and $d + a = 55$ mm from $O_4$:
+
+   $$\cos\mu_1 = \frac{50^2 + 30^2 - 35^2}{2 \times 50 \times 30} = 0.725, \qquad \mu_1 = 43.5^\circ$$
+
+   $$\cos\mu_2 = \frac{50^2 + 30^2 - 55^2}{2 \times 50 \times 30} = 0.125, \qquad \mu_2 = 82.8^\circ$$ ✅
+
+4. **Answer.** A crank-rocker with a transmission angle from $43.5^\circ$ to $82.8^\circ$, above the $40^\circ$ limit. The simulator with these lengths shows a swing of about $44^\circ$, close to what a fan head does. ✅
+
+</Steps>
+
+</details>
 
 ## Experiment 4: Open vs Crossed Circuit
 
@@ -576,6 +671,21 @@ Compare the open and crossed assembly configurations for the same link lengths, 
 ### Design Question
 
 In what situations would an engineer deliberately choose the crossed circuit over the open circuit?
+
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **What stays the same.** For the same lengths both circuits have the same transmission angle at every crank angle ($26.4^\circ$ to $86.4^\circ$ here). So the choice is never about force quality. ✅
+
+2. **What changes.** The follower swings on the other side of the ground line: from $54.9^\circ$ to $128.7^\circ$ in the open circuit and from $-128.7^\circ$ to $-54.9^\circ$ in the crossed one. Its timing is mirrored too: the crossed follower at $\theta_2$ moves as the open follower at $360^\circ - \theta_2$. The coupler curve is also different. ✅
+
+3. **Answer.** Choose the crossed circuit when the output must swing on the other side of the frame, for example below a conveyor instead of above it, when the machine needs the mirrored timing of the follower, or when its coupler curve gives the path a tool needs. Straight-line linkages such as the Chebyshev linkage of Experiment 5 work only in the crossed form. Mark the circuit on the assembly drawing, because a fitter can build either one from the same parts. ✅
+
+</Steps>
+
+</details>
 
 ### Python Analysis
 
@@ -816,6 +926,25 @@ plt.show()
 
 A packaging machine needs a mechanism that moves a part in an approximately straight line over a $50\,\text{mm}$ segment. Could you achieve this with a four-bar linkage? Which link proportions would you try, and how would you verify straightness from the coupler curve?
 
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Yes, with a known straight-line linkage.** The Chebyshev linkage has a ground of 2 units, two rockers of 2.5 units and a coupler of 1 unit, built in the crossed circuit. The midpoint of its coupler, the point the simulator traces, moves very nearly in a straight line over a length equal to the ground. ✅
+
+2. **Scale it to 50 mm.** The straight part is as long as the ground, so take 25 mm for one unit: $a = 62.5$, $b = 25$, $c = 62.5$, $d = 50$ mm, crossed circuit. ✅
+
+3. **Check the numbers.** As the input bar moves from $36.9^\circ$ to $90^\circ$, the midpoint moves 50 mm sideways, and its height changes by only 0.12 mm. ✅
+
+4. **How to verify.** Download the CSV of the coupler curve, keep the points of the straight part, fit a straight line through them, and find the largest distance of any point from the line. Compare it with what the job allows, for example 0.5 mm. ✅
+
+5. **Answer.** Yes. A Chebyshev linkage scaled to a 50 mm ground gives a 50 mm path that is straight within about 0.12 mm. It is a double-rocker ($s + l = 87.5$, $p + q = 112.5$, coupler shortest), so the input must swing through about $53^\circ$ rather than turn. For a motor that turns fully, use a Hoekens linkage, a crank-rocker that traces a straight line with a point on an extended coupler. ✅
+
+</Steps>
+
+</details>
+
 ## Experiment 6: Parametric Sensitivity
 
 <InArticleAd />
@@ -969,6 +1098,23 @@ plt.show()
 ### Design Question
 
 Your mechanism has $a=40\,\text{mm}$ with a manufacturing tolerance of $\pm 1\,\text{mm}$. At what nominal Grashof margin ($p+q$ minus $s+l$) should you design to guarantee the mechanism always satisfies the Grashof condition despite tolerance variations?
+
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Only the crank varies.** The crank is the shortest bar, so a crank 1 mm long adds 1 mm to $s + l$. The margin must be more than 1 mm. ✅
+
+2. **All four bars vary.** In the worst case $s$ and $l$ are both 1 mm long and $p$ and $q$ are both 1 mm short. The margin then shrinks by 4 mm, so design for more than 4 mm. ✅
+
+3. **The transmission angle asks for more.** Close to the Grashof boundary the smallest transmission angle is already tiny: with $b = 120$, $c = 80$, $d = 100$ it is $12.1^\circ$ at $a = 55$ (margin 5 mm) and $0^\circ$ at the boundary. ✅
+
+4. **Answer.** To stay Grashof, a margin above 1 mm covers the crank alone and above 4 mm covers all four bars. In practice the transmission angle sets a far larger margin. The preset's 20 mm gives $26.4^\circ$, and a margin large enough for $40^\circ$ is larger still. Design for the transmission angle and the Grashof margin follows. ✅
+
+</Steps>
+
+</details>
 
 ## Experiment 7: Angular Acceleration and Inertia Forces
 
@@ -1148,6 +1294,21 @@ print(f"Acceleration ratio should be 4x (quadratic)")
 
 A mechanism runs at $300\,\text{RPM}$. You measure that the follower angular acceleration causes a peak joint force of $500\,\text{N}$ at $60\,\text{RPM}$. What will the peak joint force be at $300\,\text{RPM}$? (Hint: inertia force scales with angular acceleration, which scales with $\omega^2$.)
 
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Scaling rule.** Angular acceleration grows with the square of the speed, and the inertia force grows with the angular acceleration. ✅
+
+2. **Speed ratio.** $300/60 = 5$, so the factor is $5^2 = 25$. ✅
+
+3. **Answer.** $500 \times 25 = 12\,500$ N. A joint that carried 500 N at 60 RPM must carry 12.5 kN at 300 RPM, which is why the bearings of a fast linkage must be chosen at its working speed, not on a slow test. ✅
+
+</Steps>
+
+</details>
+
 ## Experiment 8: Breaking the Mechanism
 
 <InArticleAd />
@@ -1271,6 +1432,23 @@ plt.show()
 ### Design Question
 
 What is the maximum input crank length that still allows full rotation if $b=120$, $c=80$, $d=100$? Calculate it from the Grashof condition and verify with the simulator.
+
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Grashof with the crank shortest.** The coupler, 120 mm, is the longest bar, so $a + 120 \leq 80 + 100$. ✅
+
+2. **Solve.** $a \leq 60$ mm. The crank is still the shortest bar there, since $60 < 80$. ✅
+
+3. **The boundary itself.** At $a = 60$ the linkage is a change point: at $\theta_2 = 0$ all four bars lie in one line and the transmission angle is $0^\circ$, as in Experiment 1. ✅
+
+4. **Answer.** 60 mm in theory. In the simulator $a = 60$ completes the turn but shows $\mu = 0^\circ$ at $\theta_2 = 0$, and $a = 61$ fails near $\theta_2 = 0$. A working design stays well below: even $a = 55$ has a smallest transmission angle of only $12.1^\circ$. ✅
+
+</Steps>
+
+</details>
 
 ## Experiment 9: Ground Offset and Effective Ground Length
 
@@ -1499,18 +1677,220 @@ for i, m in enumerate(margins):
 
 Your mechanism mounts on a frame where the output pivot must be $25\,\text{mm}$ above the input pivot ($e=25$). Using $a=40$, $b=120$, $c=80$, $d=100$, does the mechanism still satisfy the Grashof condition? What is the new minimum transmission angle? If it falls below $40^\circ$, what link length adjustment would you make to restore acceptable transmission quality while keeping the same follower oscillation range?
 
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Effective ground.**
+
+   $$D = \sqrt{100^2 + 25^2} = 103.08 \text{ mm}$$ ✅
+
+2. **Grashof.** $s + l = 40 + 120 = 160$ and $p + q = 80 + 103.08 = 183.08$. Grashof, a crank-rocker, with a margin of 23.1 mm. ✅
+
+3. **Smallest transmission angle.** It comes when A is closest to $O_4$, at $D - a = 63.08$ mm:
+
+   $$\cos\mu = \frac{120^2 + 80^2 - 63.08^2}{2 \times 120 \times 80} = 0.876, \qquad \mu_{\min} = 28.8^\circ$$
+
+   The follower swing is $71.4^\circ$. ✅
+
+4. **Raise it above $40^\circ$.** A shorter coupler and a shorter follower bring the angle up. With $a = 40$ and the same frame, $b = 93$ mm and $c = 69$ mm keep the swing at $71.5^\circ$ and raise the smallest transmission angle to $42.7^\circ$. The linkage stays a crank-rocker ($40 + 103.08 = 143.08 < 93 + 69 = 162$). ✅
+
+5. **Answer.** Yes, it is still Grashof, but the smallest transmission angle is only $28.8^\circ$. Shorten the coupler to about 93 mm and the follower to about 69 mm. The swing keeps its size, $71.5^\circ$, and the smallest angle rises to $42.7^\circ$. The swing now sits about $22^\circ$ further round, so clamp the output arm on its shaft at the angle that puts it back where the machine needs it. Check it in the simulator with $e = 25$. ✅
+
+</Steps>
+
+</details>
+
+## Engineering problems
+
+<InArticleAd />
+
+
+### Problem 1: Can the flap folder turn fully
+
+A carton erector folds a flap with a four-bar driven by a motor that turns one way. Before the parts are cut, the designer checks that the motor can turn the crank all the way round.
+
+```text
+                     coupler b
+          A o--------------------------o B
+           /                            \
+  crank a /                              \ follower c
+         /                                \ (folding blade)
+     O2 o----------------------------------o O4
+      motor          ground d          output pivot
+```
+
+**Given:**
+- Crank $a = 25$ mm, coupler $b = 90$ mm, follower $c = 60$ mm, ground $d = 80$ mm, no offset
+
+**Find:** the Grashof margin $p + q - (s + l)$, and the type of the linkage.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Shortest and longest.** $s = a = 25$ mm and $l = b = 90$ mm. The others are $p = 60$ and $q = 80$. ✅
+
+2. **The two sums.**
+
+   $$s + l = 25 + 90 = 115 \text{ mm}, \qquad p + q = 60 + 80 = 140 \text{ mm}$$ ✅
+
+3. **Margin.**
+
+   $$140 - 115 = 25 \text{ mm}$$ ✅
+
+4. **Answer and check.** <span data-check="25" data-unit="mm" data-label="Grashof margin" /> The margin is 25 mm, so the linkage is Grashof. The shortest bar is the crank, so it is a crank-rocker: the motor turns the crank fully and the blade swings. Check: the margin is much larger than any cutting tolerance, so a bar a millimetre off cannot change the type. Enter the four lengths in the simulator: it reports a crank-rocker with all 361 positions valid. ✅
+
+</Steps>
+
+</details>
+
+### Problem 2: Does the flap folder push well
+
+The same flap folder must fold stiff board. The designer checks the transmission angle at its two extremes, which come when the crank lies along the ground line.
+
+```text
+                     coupler b
+          A o--------------------------o B
+           /                          μ \
+  crank a /                              \ follower c
+         /                                \
+     O2 o----------------------------------o O4
+                     ground d
+```
+
+**Given:**
+- $a = 25$ mm, $b = 90$ mm, $c = 60$ mm, $d = 80$ mm
+- At the extremes A is $d - a$ or $d + a$ from $O_4$, and $\cos\mu = \dfrac{b^2 + c^2 - (d \mp a)^2}{2bc}$
+- Design limit: $\mu \geq 40^\circ$
+
+**Find:** the smallest and the largest transmission angle over the turn.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Crank pointing at $O_4$.** A is $80 - 25 = 55$ mm from $O_4$:
+
+   $$\cos\mu = \frac{8100 + 3600 - 3025}{2 \times 90 \times 60} = \frac{8675}{10800} = 0.8032, \qquad \mu = 36.6^\circ$$ ✅
+
+2. **Crank pointing away.** A is $80 + 25 = 105$ mm from $O_4$:
+
+   $$\cos\mu = \frac{8100 + 3600 - 11025}{10800} = \frac{675}{10800} = 0.0625, \qquad \mu = 86.4^\circ$$ ✅
+
+3. **Answer and check.** <span data-check="36.6" data-unit="deg" data-label="Smallest transmission angle" data-tol="0.3" /> <span data-check="86.4" data-unit="deg" data-label="Largest transmission angle" data-tol="0.3" /> The transmission angle runs from $36.6^\circ$ to $86.4^\circ$. The smallest value is below the $40^\circ$ limit, so near $\theta_2 = 0$ the coupler pushes only $\sin 36.6^\circ = 60$ percent of its force across the blade. Check: the Transmission Angle chart of the simulator shows the same minimum at $\theta_2 = 0$. ✅
+
+</Steps>
+
+</details>
+
+### Problem 3: Fix the flap folder with one bar
+
+The designer of the flap folder may change only the coupler, because the crank, the blade and the frame are already made. Find the coupler length that brings the smallest transmission angle up to $40^\circ$.
+
+```text
+                     coupler b ?
+          A o--------------------------o B
+           /                          μ \
+  crank a /                              \ follower c
+         /                                \
+     O2 o----------------------------------o O4
+                     ground d
+```
+
+**Given:**
+- $a = 25$ mm, $c = 60$ mm, $d = 80$ mm fixed; the coupler $b$ is free
+- $\cos\mu = \dfrac{b^2 + c^2 - (d \mp a)^2}{2bc}$; the smallest angle comes with $d - a = 55$ mm
+- Target: $\mu_{\min} = 40^\circ$; at $d + a = 105$ mm the angle between coupler and follower must stay below $140^\circ$
+
+**Find:** the longest coupler that gives $\mu_{\min} = 40^\circ$, and the smallest transmission angle with the coupler rounded down to whole millimetres.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Equation for $b$.** Set $\cos\mu = \cos 40^\circ = 0.7660$ with $d - a = 55$:
+
+   $$b^2 + 3600 - 3025 = 2 \times 60 \times 0.7660\,b \quad\Rightarrow\quad b^2 - 91.93\,b + 575 = 0$$ ✅
+
+2. **Solve.**
+
+   $$b = \frac{91.93 \pm \sqrt{91.93^2 - 4 \times 575}}{2} = \frac{91.93 \pm 78.42}{2} = 85.17 \text{ or } 6.75 \text{ mm}$$
+
+   The short root cannot reach across the frame, so $b \leq 85.17$ mm. ✅
+
+3. **Other extreme.** With $b = 85$ mm and $d + a = 105$:
+
+   $$\cos\gamma = \frac{7225 + 3600 - 11025}{2 \times 85 \times 60} = -0.0196, \qquad \gamma = 91.1^\circ$$
+
+   That is below $140^\circ$, and the transmission angle there is $180^\circ - 91.1^\circ = 88.9^\circ$. ✅
+
+4. **Rounded coupler.** With $b = 85$ mm at $d - a = 55$:
+
+   $$\cos\mu = \frac{7225 + 3600 - 3025}{10200} = 0.7647, \qquad \mu = 40.1^\circ$$ ✅
+
+5. **Answer and check.** <span data-check="85.17" data-unit="mm" data-label="Longest coupler" /> <span data-check="40.1" data-unit="deg" data-label="Smallest transmission angle with b = 85 mm" data-tol="0.2" /> The coupler may be at most 85.17 mm. An 85 mm coupler gives a smallest transmission angle of $40.1^\circ$. Check Grashof: $25 + 85 = 110 < 60 + 80 = 140$, still a crank-rocker. The blade swing falls a little, from $56.6^\circ$ to $54.4^\circ$, which the simulator shows. Changing the follower alone could not reach $40^\circ$: its equation has no real root. ✅
+
+</Steps>
+
+</details>
+
+### Problem 4: Torque on a fast rocker arm
+
+A pick-and-place unit uses the crank-rocker preset geometry to swing a light arm. The arm sits on the follower shaft. The designer knows the peak follower angular acceleration at 60 RPM and must size the shaft for a production speed of 150 RPM.
+
+**Given:**
+- Crank-rocker preset: $a = 40$, $b = 120$, $c = 80$, $d = 100$ mm, open circuit
+- Peak $\lvert\alpha_4\rvert = 67.1$ rad/s² at 60 RPM (Experiment 7)
+- Moment of inertia of the follower and the arm about $O_4$: $I = 0.004$ kg·m²
+
+**Find:** the peak follower angular acceleration at 150 RPM and the peak torque the shaft must give the arm to accelerate it.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Scaling.** For the same geometry, angular acceleration grows with the square of the crank speed. ✅
+
+2. **Peak acceleration at 150 RPM.**
+
+   $$\alpha_4 = 67.1 \times \left(\frac{150}{60}\right)^2 = 67.1 \times 6.25 = 419.4 \text{ rad/s}^2$$ ✅
+
+3. **Peak torque.**
+
+   $$T = I\,\alpha_4 = 0.004 \times 419.4 = 1.678 \text{ Nm}$$ ✅
+
+4. **Answer and check.** <span data-check="419.4" data-unit="rad/s²" data-label="Peak follower angular acceleration" /> <span data-check="1.678" data-unit="Nm" data-label="Peak torque on the arm" /> At 150 RPM the follower peaks at 419.4 rad/s², and the shaft must give 1.678 Nm to the arm. Check: at 60 RPM the torque is $0.004 \times 67.1 = 0.268$ Nm, and $1.678/0.268 = 6.25$, the square of 2.5. The peak comes near $\theta_2 = 8.5^\circ$, before the reversal at $24^\circ$, so the shaft is loaded hardest while the arm is still moving. Set 150 RPM in the simulator and read the $\alpha_4$ chart where it has one. ✅
+
+</Steps>
+
+</details>
+
 ## Writing Your Lab Report
 
 <InArticleAd />
 
 
-After completing all experiments, compile your findings:
+After completing all experiments, compile your findings. Check your own numbers against each experiment's Expected Results before you write.
 
-1. State the objective and parameters for each experiment
-2. Present your data collection tables with recorded values
-3. Include Python-generated plots as figures
-4. Compare predictions with simulator results and discuss discrepancies
-5. Answer the design questions with specific data references
+**What to hand in:**
+
+- The objective and the settings of each experiment
+- Your data collection tables, filled in with the values you recorded
+- The plots from the Python scripts, as numbered figures
+- Your predictions beside the simulator results, with the difference and one sentence on its cause
+- Your answers to the design questions, each one using numbers from your own data
+
+| Part of the report | Full marks | Part marks | Not yet |
+|---|---|---|---|
+| Data and plots | Every table filled, units given, plots labelled and numbered | Most tables filled, some units or labels missing | Tables empty or plots without labels |
+| Predictions and simulator | Each prediction beside its simulator value, with the error and a reason | Values side by side, no reason for the differences | Simulator values only |
+| Design questions | Each answer uses your own numbers and states the trade-off | Answers correct in words, few numbers | Answers missing or guessed |
 
 The downloads section of the simulator also offers a report template and a design specification.
 
